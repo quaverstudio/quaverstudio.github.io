@@ -1,27 +1,20 @@
----
-layout: default
-title: Quaver - Professional Audio Manipulation
-description: Quaver is a simple and powerful audio manipulation tool for Android, iOS, and Desktop. Change pitch, adjust tempo, and export your creations.
----
+# quaverstudio.github.io
 
-# Transform Your Audio
+Official static website for **Quaver** and **Quaver Studio** (`v2.0`), deployed via GitHub Pages at <https://quaverstudio.github.io/>.
 
-Quaver lets you adjust pitch and tempo effortlessly, with studio-quality results on your mobile or desktop device.
+## Structure
 
-[Download on Google Play](https://play.google.com/store/apps/details?id=org.taosha.quaver){: .btn} 
+- `index.html` — Product landing page featuring an interactive Pocket Practice Console (with live Web Audio pitch/tempo audition), v2.0 feature highlights, responsive Basic vs. Studio comparison table, multiplatform architecture summary, and roadmap.
+- `privacy-policy.html` — Local-first privacy policy for Quaver (`org.taosha.quaver`) and Quaver Studio (`org.taosha.quaver.studio`), served at both `/privacy-policy.html` and `/privacy-policy` on GitHub Pages.
+- `styles.css` — Zero-dependency Material 3 Expressive stylesheet using `@layer`, `@scope`, `light-dark()` with `prefers-color-scheme` and `forced-colors` fallbacks, container queries, and OS `text-scale` support.
+- `app.js` — Progressive-enhancement module for measurement-driven Popover navigation and the interactive practice console.
+- `quaver.svg` / `quaver-studio.svg` — Vector brand marks for Basic and Studio editions.
+- `.nojekyll` — Serves static assets directly on GitHub Pages with zero Jekyll build overhead.
 
-## Key Features
+## Local Preview
 
-### Change Pitch
-Modify the pitch of any audio file without affecting its duration. Perfect for musicians practicing in different keys.
+```sh
+python3 -m http.server 8000 --directory .
+```
 
-### Tempo Control
-Speed up or slow down playback precisely. Master difficult passages by practicing slowly.
-
-### Studio Quality Export
-Render your changes to high-quality audio files. (Available in Quaver Studio)
-
----
-
-[Privacy Policy](./privacy-policy)
-
+Then open <http://localhost:8000/>.

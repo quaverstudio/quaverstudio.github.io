@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <title>Privacy Policy | Quaver &amp; Quaver Studio</title>
+  <meta name="description" content="Privacy Policy for Quaver and Quaver Studio. All audio processing, session memory, and AI vocal separation run locally on your device. Zero personal data collected.">
+  <link rel="icon" type="image/svg+xml" href="./quaver.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="ico-shield" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2 4 5.5v6c0 5.3 3.4 10.2 8 11.5 4.6-1.3 8-6.2 8-11.5v-6L12 2Zm-1.1 14-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z"/>
+    </symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="./">
+        <img class="brand-mark" src="./quaver.svg" alt="" width="32" height="32">
+        <span>Quaver</span>
+        <span class="version-pill">v2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./">Overview</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#editions">Basic vs Studio</a></li>
+          <li><a href="./#roadmap">Roadmap</a></li>
+          <li><a href="./privacy-policy.html" aria-current="page">Privacy</a></li>
+          <li><a class="nav-cta" href="./#download">Get Quaver</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prose-container">
+    <div class="section-header prose-header">
+      <span class="section-eyebrow">
+        <svg class="icon-inline" width="16" height="16" aria-hidden="true"><use href="#ico-shield"></use></svg>
+        Local-First by Design
+      </span>
+      <h1 id="main-title" class="section-title" tabindex="-1">Privacy Policy</h1>
+      <p class="section-lead">Last updated: November 27, 2026</p>
+    </div>
+
+    <div class="prose-card">
+      <strong>Summary: Quaver and Quaver Studio do not collect, store, transmit, or sell any personal data.</strong>
+      <p class="prose-summary-body">
+        Every audio file you open, every waveform peak, every pitch or tempo adjustment, every AI vocal/backing stem, and every exported clip stays strictly on your own device.
+      </p>
+    </div>
+
+    <section class="prose-section">
+      <h2>1. Interpretation and Definitions</h2>
+      <p>
+        This Privacy Policy describes our policies and procedures regarding your information when you use <strong>Quaver</strong> and <strong>Quaver Studio</strong> ("the Application" or "the Service") across Android, iOS, and Desktop platforms.
+      </p>
+      <ul>
+        <li><strong>Application</strong> refers to the software programs named <em>Quaver</em> (<code>org.taosha.quaver</code>) and <em>Quaver Studio</em> (<code>org.taosha.quaver.studio</code>).</li>
+        <li><strong>Company</strong> (referred to as "We", "Us", or "Our") refers to the Quaver Studio project team.</li>
+        <li><strong>Device</strong> means any electronic device capable of running the Application, such as an Android phone or tablet, iPhone, iPad, or desktop computer.</li>
+        <li><strong>Personal Data</strong> means any information that relates to an identified or identifiable individual.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>2. Personal Data &amp; Telemetry</h2>
+      <h3>No Personal Data Collected</h3>
+      <p>
+        We do not require user accounts, sign-ins, or email registration. We do not embed third-party advertising SDKs, analytics trackers, or remote crash-reporting services in the Application.
+      </p>
+
+      <h3>100% On-Device Audio Processing &amp; Session Memory</h3>
+      <p>
+        All audio playback, pitch shifting, time-stretching, waveform peak extraction, STFT frequency masking, neural stem separation, and audio file exports happen locally on your Device:
+      </p>
+      <ul>
+        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (such as Android Persistable URI permissions or iOS Security-Scoped Bookmarks), cue markers, A-B loop ranges, and per-track tuning settings are stored exclusively in local app storage on your Device.</li>
+        <li><strong>Optional On-Device AI Model Download (Quaver Studio):</strong> If you choose to enable AI vocal/backing stem separation in Quaver Studio, the Application downloads the neural network model weights directly to your Device storage over HTTPS. Your audio files are <strong>never</strong> uploaded to any server—inference runs entirely on your Device's local processor/neural engine, and cached stem files remain inside local app cache.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>3. Device Permissions</h2>
+      <p>The Application requests only the minimum system permissions necessary for user-initiated features:</p>
+      <ul>
+        <li><strong>Audio / Media File Selection:</strong> Used solely so you can choose local audio files on your Device to play, practice, and export. The Application only accesses files you explicitly pick or drag in, and writes exported files only to destinations you select or share.</li>
+        <li><strong>Foreground Media Playback &amp; Notifications:</strong> Used to maintain uninterrupted audio playback and display lock-screen or notification transport and pitch controls while you practice with the screen off or in another app.</li>
+        <li><strong>Network Access (Quaver Studio only, when initiated by you):</strong> Used solely to download the optional on-device AI vocal separation model when you explicitly tap the download action.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>4. Children's Privacy</h2>
+      <p>
+        Because the Application does not collect, transmit, or store any Personal Data from any user, we do not knowingly collect personally identifiable information from anyone, including children under the age of 13. If you are a parent or guardian with any questions, please contact us at the email address below.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>5. Links to External Sites</h2>
+      <p>
+        Our website or Application store listings may link to external platforms (such as Google Play or Apple App Store) not operated by Us. We advise you to review the privacy policy of every third-party site or store you visit, as we have no control over their data practices.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>6. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect new on-device capabilities. Any updates will be posted on this page with an updated revision date.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>7. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, you can contact us by email:</p>
+      <ul>
+        <li><a href="mailto:quaverstudiox@gmail.com">quaverstudiox@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <div>
+      <a class="btn btn-secondary" href="./">← Back to Quaver Overview</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Quaver &amp; Quaver Studio</strong> · Privacy-first music practice room.
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="./">Overview</a></li>
+          <li><a href="./#editions">Basic vs Studio</a></li>
+          <li><a href="./privacy-policy.html" aria-current="page">Privacy Policy</a></li>
+          <li><a href="mailto:quaverstudiox@gmail.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
