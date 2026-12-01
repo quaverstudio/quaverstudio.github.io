@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="text-scale" content="scale">
   <title>Privacy Policy | Quaver &amp; Quaver Studio</title>
-  <meta name="description" content="Privacy Policy for Quaver and Quaver Studio. All audio processing, session memory, and AI vocal separation run locally on your device. Zero personal data collected.">
+  <meta name="description" content="Privacy Policy for Quaver and Quaver Studio. All audio processing, clip arrangements, session memory, and AI vocal/backing separation run locally on your device. Zero personal data collected.">
   <link rel="icon" type="image/svg+xml" href="./quaver.svg">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -28,7 +28,7 @@
       <a class="site-brand" href="./">
         <img class="brand-mark" src="./quaver.svg" alt="" width="32" height="32">
         <span>Quaver</span>
-        <span class="version-pill">v2.0</span>
+        <span class="version-pill">v2.1</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -49,6 +49,7 @@
           <li><a href="./#editions">Basic vs Studio</a></li>
           <li><a href="./#roadmap">Roadmap</a></li>
           <li><a href="./privacy-policy.html" aria-current="page">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
           <li><a class="nav-cta" href="./#download">Get Quaver</a></li>
         </ul>
       </nav>
@@ -62,13 +63,13 @@
         Local-First by Design
       </span>
       <h1 id="main-title" class="section-title" tabindex="-1">Privacy Policy</h1>
-      <p class="section-lead">Last updated: November 27, 2026</p>
+      <p class="section-lead">Last updated: December 1, 2026</p>
     </div>
 
     <div class="prose-card">
       <strong>Summary: Quaver and Quaver Studio do not collect, store, transmit, or sell any personal data.</strong>
       <p class="prose-summary-body">
-        Every audio file you open, every waveform peak, every pitch or tempo adjustment, every AI vocal/backing stem, and every exported clip stays strictly on your own device.
+        Every audio file you open, every waveform peak, every pitch or tempo adjustment, every arranged clip, every AI vocal/backing stem, and every exported track stays strictly on your own device.
       </p>
     </div>
 
@@ -89,16 +90,22 @@
       <h2>2. Personal Data &amp; Telemetry</h2>
       <h3>No Personal Data Collected</h3>
       <p>
-        We do not require user accounts, sign-ins, or email registration. We do not embed third-party advertising SDKs, analytics trackers, or remote crash-reporting services in the Application.
+        We do not require user accounts, sign-ins, or email registration. We do not embed third-party advertising SDKs, behavioral analytics trackers, or remote crash-reporting services in the Application.
       </p>
 
-      <h3>100% On-Device Audio Processing &amp; Session Memory</h3>
+      <h3>100% On-Device Audio Processing &amp; Local Storage</h3>
       <p>
-        All audio playback, pitch shifting, time-stretching, waveform peak extraction, STFT frequency masking, neural stem separation, and audio file exports happen locally on your Device:
+        All audio playback, pitch shifting (semitones and cents), independent tempo control, waveform peak extraction, live spectrum visualization, clip arrangement, AI vocal/backing stem separation, and M4A/WAV audio exports run locally on your Device:
       </p>
       <ul>
-        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (such as Android Persistable URI permissions or iOS Security-Scoped Bookmarks), cue markers, A-B loop ranges, and per-track tuning settings are stored exclusively in local app storage on your Device.</li>
-        <li><strong>Optional On-Device AI Model Download (Quaver Studio):</strong> If you choose to enable AI vocal/backing stem separation in Quaver Studio, the Application downloads the neural network model weights directly to your Device storage over HTTPS. Your audio files are <strong>never</strong> uploaded to any server—inference runs entirely on your Device's local processor/neural engine, and cached stem files remain inside local app cache.</li>
+        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (Android Persistable URI permissions, Desktop file paths, or local imported copies stored inside the app's sandboxed <code>Documents/quaver_imports/</code> folder on iOS), waveform peaks, A-B loop ranges, clip arrangements, and per-track tuning settings are stored exclusively on your Device.</li>
+        <li><strong>On-Device AI Stem Separation (Quaver Studio):</strong>
+          <ul>
+            <li>On <strong>Android &amp; Desktop</strong>, if you choose to enable AI track splitting, the Application downloads the open-source neural network model weights directly to your Device over HTTPS from public model mirrors (such as Hugging Face or GitHub Releases).</li>
+            <li>On <strong>iOS</strong>, Quaver Studio uses an on-device CoreML model bundled with the app (or downloaded locally when configured) running on Apple Neural Engine / GPU / CPU.</li>
+            <li>Your audio files are <strong>never</strong> uploaded to any server. Separated vocal and backing stems are cached locally on your Device (automatically pruned via an LRU cache of up to 10 recent tracks) for instant reopening and export.</li>
+          </ul>
+        </li>
       </ul>
     </section>
 
@@ -106,35 +113,42 @@
       <h2>3. Device Permissions</h2>
       <p>The Application requests only the minimum system permissions necessary for user-initiated features:</p>
       <ul>
-        <li><strong>Audio / Media File Selection:</strong> Used solely so you can choose local audio files on your Device to play, practice, and export. The Application only accesses files you explicitly pick or drag in, and writes exported files only to destinations you select or share.</li>
-        <li><strong>Foreground Media Playback &amp; Notifications:</strong> Used to maintain uninterrupted audio playback and display lock-screen or notification transport and pitch controls while you practice with the screen off or in another app.</li>
-        <li><strong>Network Access (Quaver Studio only, when initiated by you):</strong> Used solely to download the optional on-device AI vocal separation model when you explicitly tap the download action.</li>
+        <li><strong>Audio File Selection:</strong> Used solely so you can choose local audio files on your Device to play, practice, arrange, and export. The Application only accesses files you explicitly pick or open with Quaver, and writes exported files only to destinations you select or share.</li>
+        <li><strong>Foreground Playback, Background AI Processing &amp; Notifications:</strong> Used to maintain uninterrupted audio playback with lock-screen/notification controls, and (in Quaver Studio) to display progress or completion alerts for background on-device AI track separation.</li>
+        <li><strong>Network Access (Quaver Studio on Android &amp; Desktop, user-initiated only):</strong> Used solely to download the optional on-device AI vocal/backing separation model when you explicitly confirm the download. No audio, usage metrics, or device identifiers are transmitted by Us.</li>
       </ul>
     </section>
 
     <section class="prose-section">
-      <h2>4. Children's Privacy</h2>
+      <h2>4. Data Retention &amp; Your Control</h2>
       <p>
-        Because the Application does not collect, transmit, or store any Personal Data from any user, we do not knowingly collect personally identifiable information from anyone, including children under the age of 13. If you are a parent or guardian with any questions, please contact us at the email address below.
+        Because all session settings, imported files, cached AI stems, and exported audio reside strictly on your Device, you have complete control over them at all times. You can remove individual entries from Recent Tracks inside the Application, clear the app's cache/storage in your system settings, or uninstall the Application to permanently delete all locally stored data.
       </p>
     </section>
 
     <section class="prose-section">
-      <h2>5. Links to External Sites</h2>
+      <h2>5. Children's Privacy</h2>
       <p>
-        Our website or Application store listings may link to external platforms (such as Google Play or Apple App Store) not operated by Us. We advise you to review the privacy policy of every third-party site or store you visit, as we have no control over their data practices.
+        Because the Application does not collect, transmit, or store any Personal Data from any user, we do not knowingly collect personally identifiable information from anyone, including children under the age of 13 (or the applicable age of digital consent in your jurisdiction). If you are a parent or guardian with any questions, please contact us at the email address below.
       </p>
     </section>
 
     <section class="prose-section">
-      <h2>6. Changes to This Privacy Policy</h2>
+      <h2>6. Third-Party Services &amp; External Links</h2>
       <p>
-        We may update this Privacy Policy from time to time to reflect new on-device capabilities. Any updates will be posted on this page with an updated revision date.
+        App store distribution, billing, and optional model mirrors (such as Google Play, Apple App Store, Hugging Face, or GitHub) are operated by independent third parties. When you download the Application from an app store or initiate an optional model download, those providers may receive standard network request metadata (such as your IP address) governed by their respective privacy policies. We have no control over third-party data practices.
       </p>
     </section>
 
     <section class="prose-section">
-      <h2>7. Contact Us</h2>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect new on-device capabilities or platform requirements. Any updates will be posted on this page with an updated revision date.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>8. Contact Us</h2>
       <p>If you have any questions about this Privacy Policy, you can contact us by email:</p>
       <ul>
         <li><a href="mailto:quaverstudiox@gmail.com">quaverstudiox@gmail.com</a></li>
@@ -156,6 +170,7 @@
           <li><a href="./">Overview</a></li>
           <li><a href="./#editions">Basic vs Studio</a></li>
           <li><a href="./privacy-policy.html" aria-current="page">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
           <li><a href="mailto:quaverstudiox@gmail.com">Contact</a></li>
         </ul>
       </nav>

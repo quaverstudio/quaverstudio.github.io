@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <title>Terms of Service | Quaver &amp; Quaver Studio</title>
+  <meta name="description" content="Terms of Service for Quaver and Quaver Studio across Android, iOS, and Desktop.">
+  <link rel="icon" type="image/svg+xml" href="./quaver.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+
+  <svg hidden aria-hidden="true">
+    <symbol id="ico-doc" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6Zm7 1.5L18.5 9H13V3.5ZM8 13h8v1.5H8V13Zm0 3.5h6V18H8v-1.5Z"/>
+    </symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="./">
+        <img class="brand-mark" src="./quaver.svg" alt="" width="32" height="32">
+        <span>Quaver</span>
+        <span class="version-pill">v2.1</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="./">Overview</a></li>
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#editions">Basic vs Studio</a></li>
+          <li><a href="./#roadmap">Roadmap</a></li>
+          <li><a href="./privacy-policy.html">Privacy</a></li>
+          <li><a href="./terms.html" aria-current="page">Terms</a></li>
+          <li><a class="nav-cta" href="./#download">Get Quaver</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prose-container">
+    <div class="section-header prose-header">
+      <span class="section-eyebrow">
+        <svg class="icon-inline" width="16" height="16" aria-hidden="true"><use href="#ico-doc"></use></svg>
+        Fair &amp; Clear Terms
+      </span>
+      <h1 id="main-title" class="section-title" tabindex="-1">Terms of Service</h1>
+      <p class="section-lead">Last updated: December 1, 2026</p>
+    </div>
+
+    <div class="prose-card">
+      <strong>Summary: You keep 100% ownership of your audio files.</strong>
+      <p class="prose-summary-body">
+        Quaver and Quaver Studio are local audio practice tools. You are solely responsible for ensuring you have the right to use, modify, separate, or export any audio files you open in the Application.
+      </p>
+    </div>
+
+    <section class="prose-section">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By downloading, installing, or using <strong>Quaver</strong> (<code>org.taosha.quaver</code>) or <strong>Quaver Studio</strong> (<code>org.taosha.quaver.studio</code>) ("the Application" or "the Service") on Android, iOS, or Desktop, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not install or use the Application.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>2. License Grant &amp; Editions</h2>
+      <p>
+        Subject to your compliance with these Terms, the Quaver Studio project team ("We", "Us", or "Our") grants you a limited, non-exclusive, non-transferable, revocable license to download and use the Application on devices you own or control for personal, educational, or rehearsal purposes.
+      </p>
+      <ul>
+        <li><strong>Quaver (Basic):</strong> Provided free of charge for everyday pitch shifting, tempo control, waveform seeking, and A-B loop practice.</li>
+        <li><strong>Quaver Studio:</strong> Provides additional studio capabilities including fine-tune cents, per-track session memory, clip arrangement, on-device AI vocal/backing separation, and M4A/WAV audio export. Purchases, pricing, taxes, and refunds for paid editions are processed exclusively by the applicable platform store (such as Google Play or Apple App Store) under their respective terms.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>3. Your Audio Files &amp; Copyright Responsibility</h2>
+      <p>
+        The Application operates exclusively on local audio files that you choose from your device. We do not host, stream, supply, or monitor copyrighted music.
+      </p>
+      <ul>
+        <li><strong>Ownership:</strong> We claim no ownership or rights over any audio files you open, separate, arrange, or export using the Application.</li>
+        <li><strong>Lawful Use:</strong> You represent and warrant that you own or have all necessary licenses, permissions, or legal exceptions (such as personal practice or educational fair use, where applicable) to process, transpose, separate stems from, or export any audio file you load into the Application.</li>
+        <li><strong>No Unauthorized Redistribution:</strong> You agree not to use exported stems or modified tracks to infringe the copyright or intellectual property rights of artists, labels, or publishers.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>4. On-Device AI Separation &amp; Hardware Limitations</h2>
+      <p>
+        Quaver Studio's vocal/backing separation runs locally using on-device neural network inference (CoreML on iOS, ONNX Runtime on Android and Desktop) powered by open-source model architectures (including MIT-licensed UVR-MDX-NET models).
+      </p>
+      <ul>
+        <li>Separation quality, speed, and memory headroom vary depending on your device's processor, neural engine, available RAM, and the complexity of the source recording.</li>
+        <li>AI separation results are provided "as is" for practice, rehearsal, and study; perfect isolation is not guaranteed on all tracks or devices.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>5. Acceptable Use &amp; Restrictions</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Reverse engineer, decompile, disassemble, or attempt to extract source code from the Application except to the extent expressly permitted by applicable law or open-source licenses of included components.</li>
+        <li>Redistribute, repackage, rent, lease, or resell the Application or its bundled assets without prior written permission.</li>
+        <li>Use the Application in any manner that violates applicable local, national, or international laws.</li>
+      </ul>
+    </section>
+
+    <section class="prose-section">
+      <h2>6. Privacy</h2>
+      <p>
+        Your use of the Application is also governed by our <a href="./privacy-policy.html">Privacy Policy</a>, which explains our local-first architecture and zero-data-collection commitment.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>7. Disclaimer of Warranties</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APPLICATION IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APPLICATION WILL BE UNINTERRUPTED, ERROR-FREE, OR COMPATIBLE WITH EVERY AUDIO FILE FORMAT OR DEVICE CONFIGURATION.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>8. Limitation of Liability</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, AUDIO FILES, OR PROFITS ARISING OUT OF OR RELATING TO YOUR USE OF OR INABILITY TO USE THE APPLICATION. OUR TOTAL AGGREGATE LIABILITY FOR ANY CLAIM ARISING UNDER THESE TERMS SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE APPLICATION IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR USD $0 FOR FREE EDITIONS).
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>9. Platform Store Terms (Apple &amp; Google)</h2>
+      <p>
+        If you downloaded the Application from the Apple App Store or Google Play, you acknowledge that these Terms are solely between you and Us—not Apple Inc. or Google LLC—and that Apple and Google have no obligation to furnish maintenance or support services for the Application. Apple and its subsidiaries (for iOS downloads) are third-party beneficiaries of these Terms with the right to enforce them against you.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>10. Changes to These Terms</h2>
+      <p>
+        We may update these Terms from time to time. Updated Terms will be posted on this page with a revised "Last updated" date. Continued use of the Application after changes take effect constitutes acceptance of the updated Terms.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2>11. Contact Us</h2>
+      <p>If you have any questions about these Terms of Service, please contact us:</p>
+      <ul>
+        <li><a href="mailto:quaverstudiox@gmail.com">quaverstudiox@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <div>
+      <a class="btn btn-secondary" href="./">← Back to Quaver Overview</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Quaver &amp; Quaver Studio</strong> · Privacy-first music practice room.
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="./">Overview</a></li>
+          <li><a href="./#editions">Basic vs Studio</a></li>
+          <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html" aria-current="page">Terms of Service</a></li>
+          <li><a href="mailto:quaverstudiox@gmail.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
