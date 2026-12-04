@@ -1,74 +1,86 @@
-// Conditional Popover polyfill for older browsers (per modern-web-guidance navbar)
-if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-  import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+// 1. Theme Mode (System / Light / Dark) persisted in localStorage
+function initThemeToggle() {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const label = document.getElementById("theme-label");
+  const STORAGE_KEY = "quaver_site_theme";
+  const order = ["system", "light", "dark"];
+  const labels = { system: "System", light: "Light", dark: "Dark" };
+
+  let current = localStorage.getItem(STORAGE_KEY) || "system";
+  if (!order.includes(current)) current = "system";
+
+  const apply = () => {
+    if (current === "system") {
+      root.removeAttribute("data-theme");
+    } else {
+      root.setAttribute("data-theme", current);
+    }
+    if (label) label.textContent = labels[current];
+    if (btn) btn.setAttribute("aria-label", `Theme: ${labels[current]}. Click to switch.`);
+  };
+
+  apply();
+  btn?.addEventListener("click", () => {
+    current = order[(order.indexOf(current) + 1) % order.length];
+    localStorage.setItem(STORAGE_KEY, current);
+    apply();
+  });
 }
 
-// 1. Responsive Site Navigation: measure inline fit vs collapsed popover without fixed pixel breakpoints
+// 2. Responsive Navigation Bar
 function initSiteNav() {
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
   const menu = document.getElementById("site-menu");
   if (!header || !inner || !menu) return;
 
-  let lastCollapsedWidth = 0;
-
   const syncLayout = () => {
-    const isCurrentlyWide = header.classList.contains("is-wide");
-    const currentWidth = header.clientWidth;
-
-    if (!isCurrentlyWide && currentWidth <= lastCollapsedWidth && lastCollapsedWidth > 0) {
-      return;
-    }
-
-    const wasOpen = menu.matches(":popover-open, .\\:popover-open");
-    header.classList.add("is-measuring", "is-wide");
-    const fitsInline = inner.scrollWidth <= inner.clientWidth;
-
-    if (fitsInline) {
+    const isWide = window.innerWidth >= 900;
+    if (isWide) {
+      header.classList.add("is-wide");
       menu.removeAttribute("popover");
-      lastCollapsedWidth = 0;
     } else {
       header.classList.remove("is-wide");
       menu.setAttribute("popover", "auto");
-      lastCollapsedWidth = currentWidth;
-      if (wasOpen && typeof menu.showPopover === "function") {
-        try {
-          menu.showPopover();
-        } catch {
-          // Ignore if polyfill is still initializing
-        }
-      }
     }
-
-    requestAnimationFrame(() => {
-      header.classList.remove("is-measuring");
-    });
   };
 
-  const ro = new ResizeObserver(syncLayout);
-  ro.observe(header);
-  ro.observe(menu);
+  window.addEventListener("resize", syncLayout);
   syncLayout();
 
-  // Close mobile popover when clicking an in-page hash link
   menu.addEventListener("click", (event) => {
     const link = event.target.closest("a[href^='#']");
     if (link && menu.hasAttribute("popover") && typeof menu.hidePopover === "function") {
-      try {
-        menu.hidePopover();
-      } catch {
-        // Ignore if already closed
-      }
+      try { menu.hidePopover(); } catch {}
     }
   });
 }
 
-// 2. Interactive Quaver v2.0 Pocket Practice Console + Web Audio Synth Preview
+// 3. Real Screenshot Gallery Switcher (Studio vs Basic)
+function initScreenshotGallery() {
+  const tabs = document.querySelectorAll("[data-gallery-tab]");
+  const grids = document.querySelectorAll("[data-gallery-panel]");
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.galleryTab;
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      grids.forEach((panel) => {
+        panel.hidden = panel.dataset.galleryPanel !== target;
+      });
+    });
+  });
+}
+
+// 4. Interactive Quaver v2.1 Pocket Practice Console (with Live Spectrum + Clip Mode)
 function initPracticeConsole() {
   const consoleEl = document.getElementById("practice-console");
   if (!consoleEl) return;
 
   const waveformHost = document.getElementById("waveform-bars");
+  const spectrumHost = document.getElementById("spectrum-backdrop");
   const pitchSlider = document.getElementById("pitch-slider");
   const centsSlider = document.getElementById("cents-slider");
   const tempoSlider = document.getElementById("tempo-slider");
@@ -79,16 +91,16 @@ function initPracticeConsole() {
   const auditionBtn = document.getElementById("audition-btn");
   const auditionLabel = document.getElementById("audition-label");
   const loopToggle = document.getElementById("loop-toggle");
+  const clipModeToggle = document.getElementById("clip-mode-toggle");
   const loopWindow = document.getElementById("loop-window");
   const loopPinA = document.getElementById("loop-pin-a");
   const loopPinB = document.getElementById("loop-pin-b");
+  const clipOverlay = document.getElementById("clip-overlay");
   const studioBlocks = consoleEl.querySelectorAll(".studio-only-block");
   const editionBtns = consoleEl.querySelectorAll("[data-set-edition]");
   const presetBtns = consoleEl.querySelectorAll("[data-preset-st]");
-  const cueBtns = consoleEl.querySelectorAll("[data-cue-index]");
   const modeBtns = consoleEl.querySelectorAll("[data-listen-mode]");
 
-  // Deterministic realistic song envelope (36 bars)
   const peaks = [
     24, 38, 52, 46, 64, 72, 58, 49, 68, 84, 92, 78,
     88, 96, 85, 74, 91, 98, 86, 79, 66, 74, 89, 94,
@@ -103,35 +115,42 @@ function initPracticeConsole() {
     cents: 0,
     tempo: 0.85,
     loopEnabled: true,
+    clipMode: false,
     listeningMode: "Backing",
     playhead: 12,
     isPlaying: false,
   };
 
-  // Build PCM waveform bars once
-  const barEls = peaks.map((peak, idx) => {
+  const barEls = peaks.map((peak) => {
     const bar = document.createElement("span");
     bar.className = "wave-bar";
     bar.style.setProperty("--peak", `${peak}%`);
-    bar.dataset.index = String(idx);
     waveformHost.appendChild(bar);
     return bar;
   });
 
-  const updateRangeProgressFallback = (input) => {
-    if (!input || CSS.supports("accent-color", "auto")) return;
-    const min = Number(input.min);
-    const max = Number(input.max);
-    const val = Number(input.value);
-    const pct = ((val - min) / (max - min)) * 100;
-    input.style.setProperty("--progress", `${pct}%`);
-  };
+  const specCols = Array.from({ length: 18 }, () => {
+    const col = document.createElement("span");
+    col.className = "spectrum-col";
+    col.style.setProperty("--spec", "10%");
+    spectrumHost?.appendChild(col);
+    return col;
+  });
 
   const formatSigned = (num, unit) => `${num > 0 ? "+" : ""}${num} ${unit}`;
+
+  const updateSpectrum = (active) => {
+    spectrumHost?.classList.toggle("is-active", active);
+    specCols.forEach((col, i) => {
+      const h = active ? 18 + Math.round(Math.abs(Math.sin(Date.now() / 180 + i * 0.7)) * 78) : 10;
+      col.style.setProperty("--spec", `${h}%`);
+    });
+  };
 
   const renderState = () => {
     consoleEl.dataset.edition = state.edition;
     const isStudio = state.edition === "studio";
+    if (!isStudio) state.clipMode = false;
 
     editionBtns.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.setEdition === state.edition));
@@ -148,14 +167,20 @@ function initPracticeConsole() {
       : "";
     pitchReadout.textContent = `${stText}${centsText}`;
     tempoReadout.textContent = `${state.tempo.toFixed(2)}x`;
-
     memoryBadge.textContent = isStudio ? "Session saved" : "Recent tracks";
 
-    loopToggle.setAttribute("aria-pressed", String(state.loopEnabled));
-    loopToggle.querySelector("span").textContent = state.loopEnabled ? "A-B Loop On" : "A-B Loop Off";
-    loopWindow.hidden = !state.loopEnabled;
-    loopPinA.hidden = !state.loopEnabled;
-    loopPinB.hidden = !state.loopEnabled;
+    const showLoop = state.loopEnabled && !state.clipMode;
+    loopToggle.setAttribute("aria-pressed", String(showLoop));
+    loopToggle.querySelector("span").textContent = showLoop ? "A-B Loop On" : "A-B Loop Off";
+    loopWindow.hidden = !showLoop;
+    loopPinA.hidden = !showLoop;
+    loopPinB.hidden = !showLoop;
+
+    if (clipModeToggle) {
+      clipModeToggle.setAttribute("aria-pressed", String(state.clipMode));
+      clipModeToggle.querySelector("span").textContent = state.clipMode ? "Clip Mode" : "Classic Mode";
+    }
+    if (clipOverlay) clipOverlay.hidden = !state.clipMode;
 
     presetBtns.forEach((btn) => {
       const targetSt = Number(btn.dataset.presetSt);
@@ -166,28 +191,22 @@ function initPracticeConsole() {
       btn.setAttribute("aria-pressed", String(btn.dataset.listenMode === state.listeningMode));
     });
 
-    const scopeSlug = state.loopEnabled ? "clip_0105-0142" : "full";
+    const scopeSlug = state.clipMode ? "edited_3clips" : (showLoop ? "clip_0105-0142" : "full");
     const stSlug = `${state.semitones >= 0 ? "+" : ""}${state.semitones}st`;
     const tempoSlug = `${Math.round(state.tempo * 100)}pct`;
     const modeSlug = state.listeningMode.toLowerCase();
     exportPreview.textContent = `Export: midnight_${stSlug}_${tempoSlug}_${modeSlug}_${scopeSlug}.m4a`;
 
     barEls.forEach((bar, idx) => {
-      const inLoop = state.loopEnabled && idx >= LOOP_START && idx <= LOOP_END;
+      const inLoop = showLoop && idx >= LOOP_START && idx <= LOOP_END;
       bar.classList.toggle("is-in-loop", inLoop && idx > state.playhead);
       bar.classList.toggle("is-played", idx <= state.playhead);
     });
-
-    updateRangeProgressFallback(pitchSlider);
-    updateRangeProgressFallback(centsSlider);
-    updateRangeProgressFallback(tempoSlider);
   };
 
-  // Lightweight Web Audio API groove audition (zero external files)
   let audioCtx = null;
   let stepTimer = null;
   let chordStep = 0;
-  // Warm Cmaj9 -> Am9 -> Fmaj7 -> G6 practice progression (MIDI notes)
   const progression = [
     [48, 60, 64, 67, 71],
     [45, 57, 60, 64, 67],
@@ -205,10 +224,7 @@ function initPracticeConsole() {
     const beatInBar = chordStep % 4;
 
     const filter = audioCtx.createBiquadFilter();
-    if (activeMode === "Bass") {
-      filter.type = "lowpass";
-      filter.frequency.value = 340;
-    } else if (activeMode === "Vocals") {
+    if (activeMode === "Vocals") {
       filter.type = "bandpass";
       filter.frequency.value = 1100;
       filter.Q.value = 1.2;
@@ -228,38 +244,32 @@ function initPracticeConsole() {
     filter.connect(master);
     master.connect(audioCtx.destination);
 
-    // Bass root + arpeggiated upper voice
-    const notesToPlay = activeMode === "Bass"
-      ? [chord[0]]
-      : activeMode === "Vocals"
-        ? [chord[4] + (beatInBar === 2 ? 2 : 0)]
-        : [chord[0], chord[1 + (beatInBar % 3)], chord[4]];
+    const notesToPlay = activeMode === "Vocals"
+      ? [chord[4] + (beatInBar === 2 ? 2 : 0)]
+      : [chord[0], chord[1 + (beatInBar % 3)], chord[4]];
 
     notesToPlay.forEach((midi, idx) => {
       if (activeMode === "Backing" && idx === 2 && beatInBar % 2 === 1) return;
       const osc = audioCtx.createOscillator();
       osc.type = idx === 0 ? "triangle" : "sine";
-      const freq = 440 * Math.pow(2, (midi + totalSemitones - 69) / 12);
-      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.setValueAtTime(440 * Math.pow(2, (midi + totalSemitones - 69) / 12), now);
       osc.connect(filter);
       osc.start(now);
       osc.stop(now + 0.45 / state.tempo);
     });
 
-    // Advance playhead respecting A-B loop
     state.playhead += 1;
-    if (state.loopEnabled) {
-      if (state.playhead > LOOP_END || state.playhead < LOOP_START) {
-        state.playhead = LOOP_START;
-      }
+    const loopActive = state.loopEnabled && !state.clipMode;
+    if (loopActive) {
+      if (state.playhead > LOOP_END || state.playhead < LOOP_START) state.playhead = LOOP_START;
     } else if (state.playhead >= peaks.length) {
       state.playhead = 0;
     }
     chordStep += 1;
+    updateSpectrum(true);
     renderState();
 
-    const stepMs = Math.max(160, Math.round(380 / state.tempo));
-    stepTimer = window.setTimeout(triggerStep, stepMs);
+    stepTimer = window.setTimeout(triggerStep, Math.max(160, Math.round(380 / state.tempo)));
   };
 
   const stopAudition = () => {
@@ -268,6 +278,7 @@ function initPracticeConsole() {
       clearTimeout(stepTimer);
       stepTimer = null;
     }
+    updateSpectrum(false);
     auditionBtn.setAttribute("aria-pressed", "false");
     auditionLabel.textContent = "Audition Console";
   };
@@ -279,78 +290,47 @@ function initPracticeConsole() {
     }
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
-    if (!audioCtx) {
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === "suspended") {
-      await audioCtx.resume();
-    }
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === "suspended") await audioCtx.resume();
     state.isPlaying = true;
     auditionBtn.setAttribute("aria-pressed", "true");
     auditionLabel.textContent = "Stop Audition";
     triggerStep();
   });
 
-  editionBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.edition = btn.dataset.setEdition;
-      renderState();
-    });
-  });
-
-  pitchSlider.addEventListener("input", () => {
-    state.semitones = Number(pitchSlider.value);
+  editionBtns.forEach((btn) => btn.addEventListener("click", () => {
+    state.edition = btn.dataset.setEdition;
     renderState();
-  });
-
-  centsSlider.addEventListener("input", () => {
-    state.cents = Number(centsSlider.value);
+  }));
+  pitchSlider.addEventListener("input", () => { state.semitones = Number(pitchSlider.value); renderState(); });
+  centsSlider.addEventListener("input", () => { state.cents = Number(centsSlider.value); renderState(); });
+  tempoSlider.addEventListener("input", () => { state.tempo = Number(tempoSlider.value) / 100; renderState(); });
+  presetBtns.forEach((btn) => btn.addEventListener("click", () => {
+    state.semitones = Number(btn.dataset.presetSt);
+    state.cents = 0;
+    pitchSlider.value = String(state.semitones);
+    centsSlider.value = "0";
     renderState();
-  });
-
-  tempoSlider.addEventListener("input", () => {
-    state.tempo = Number(tempoSlider.value) / 100;
-    renderState();
-  });
-
-  presetBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.semitones = Number(btn.dataset.presetSt);
-      state.cents = 0;
-      pitchSlider.value = String(state.semitones);
-      centsSlider.value = "0";
-      renderState();
-    });
-  });
-
+  }));
   loopToggle.addEventListener("click", () => {
+    state.clipMode = false;
     state.loopEnabled = !state.loopEnabled;
-    if (state.loopEnabled && (state.playhead < LOOP_START || state.playhead > LOOP_END)) {
-      state.playhead = LOOP_START;
-    }
+    if (state.loopEnabled && (state.playhead < LOOP_START || state.playhead > LOOP_END)) state.playhead = LOOP_START;
     renderState();
   });
-
-  cueBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetIdx = Number(btn.dataset.cueIndex);
-      state.playhead = targetIdx;
-      if (targetIdx < LOOP_START || targetIdx > LOOP_END) {
-        state.loopEnabled = false;
-      }
-      renderState();
-    });
+  clipModeToggle?.addEventListener("click", () => {
+    state.clipMode = !state.clipMode;
+    renderState();
   });
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.listeningMode = btn.dataset.listenMode;
-      renderState();
-    });
-  });
+  modeBtns.forEach((btn) => btn.addEventListener("click", () => {
+    state.listeningMode = btn.dataset.listenMode;
+    renderState();
+  }));
 
   renderState();
 }
 
+initThemeToggle();
 initSiteNav();
+initScreenshotGallery();
 initPracticeConsole();

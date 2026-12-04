@@ -18,6 +18,9 @@
     <symbol id="ico-doc" viewBox="0 0 24 24">
       <path fill="currentColor" d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6Zm7 1.5L18.5 9H13V3.5ZM8 13h8v1.5H8V13Zm0 3.5h6V18H8v-1.5Z"/>
     </symbol>
+    <symbol id="ico-theme" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18V4a8 8 0 0 1 0 16Z"/>
+    </symbol>
     <symbol id="ico-menu" viewBox="0 0 24 24">
       <path fill="currentColor" d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"/>
     </symbol>
@@ -31,28 +34,35 @@
         <span class="version-pill">v2.1</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
-          <span>Menu</span>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon-inline" width="16" height="16" aria-hidden="true"><use href="#ico-theme"></use></svg>
+          <span id="theme-label">System</span>
         </button>
 
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="./">Overview</a></li>
-          <li><a href="./#features">Features</a></li>
-          <li><a href="./#editions">Basic vs Studio</a></li>
-          <li><a href="./#roadmap">Roadmap</a></li>
-          <li><a href="./privacy-policy.html">Privacy</a></li>
-          <li><a href="./terms.html" aria-current="page">Terms</a></li>
-          <li><a class="nav-cta" href="./#download">Get Quaver</a></li>
-        </ul>
-      </nav>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./">Overview</a></li>
+            <li><a href="./#screenshots">Screenshots</a></li>
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#editions">Basic vs Studio</a></li>
+            <li><a href="./privacy-policy.html">Privacy</a></li>
+            <li><a href="./terms.html" aria-current="page">Terms</a></li>
+            <li><a class="nav-cta" href="./#download">Get Quaver</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 

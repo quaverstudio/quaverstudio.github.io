@@ -10,7 +10,7 @@
   <meta property="og:title" content="Quaver &amp; Quaver Studio — Your Pocket Music Practice Room">
   <meta property="og:description" content="Shift key, slow down solos without pitch drift, loop A-B sections on a real waveform, isolate backing tracks on-device, and export clean clips.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://quaverstudio.github.io/">
+  <meta property="og:url" content="https://quaverstudio.com/">
   <link rel="icon" type="image/svg+xml" href="./quaver.svg">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -43,6 +43,12 @@
     <symbol id="ico-shield" viewBox="0 0 24 24">
       <path fill="currentColor" d="M12 2 4 5.5v6c0 5.3 3.4 10.2 8 11.5 4.6-1.3 8-6.2 8-11.5v-6L12 2Zm-1.1 14-3.4-3.4 1.4-1.4 2 2 4.6-4.6 1.4 1.4-6 6Z"/>
     </symbol>
+    <symbol id="ico-cut" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M9.64 7.64c.23-.5.36-1.05.36-1.64a4 4 0 1 0-4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14a4 4 0 1 0 4 4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64ZM6 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm0 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm13-17-6 6 2 2 7-7V3h-3Z"/>
+    </symbol>
+    <symbol id="ico-theme" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18V4a8 8 0 0 1 0 16Z"/>
+    </symbol>
     <symbol id="ico-menu" viewBox="0 0 24 24">
       <path fill="currentColor" d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"/>
     </symbol>
@@ -56,29 +62,35 @@
         <span class="version-pill">v2.1</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
-          <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
-          <span>Menu</span>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon-inline" width="16" height="16" aria-hidden="true"><use href="#ico-theme"></use></svg>
+          <span id="theme-label">System</span>
         </button>
 
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="./" aria-current="page">Overview</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#editions">Basic vs Studio</a></li>
-          <li><a href="#engineering">Architecture</a></li>
-          <li><a href="#roadmap">Roadmap</a></li>
-          <li><a href="./privacy-policy.html">Privacy</a></li>
-          <li><a href="./terms.html">Terms</a></li>
-          <li><a class="nav-cta" href="#download">Get Quaver</a></li>
-        </ul>
-      </nav>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./" aria-current="page">Overview</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#editions">Basic vs Studio</a></li>
+            <li><a href="./privacy-policy.html">Privacy</a></li>
+            <li><a href="./terms.html">Terms</a></li>
+            <li><a class="nav-cta" href="#download">Get Quaver</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -152,14 +164,13 @@
                   <svg class="icon-inline" width="20" height="20"><use href="#ico-wave"></use></svg>
                 </div>
                 <div>
-                  <div class="track-title">Midnight Groove (Rehearsal Take)</div>
-                  <div class="track-sub">48 kHz Stereo · Cached Peaks</div>
+                  <div class="track-title">Champ_de_Tournesol.m4a</div>
+                  <div class="track-sub">44.1 kHz Stereo · Live Spectrum</div>
                 </div>
               </div>
               <span id="memory-badge" class="memory-badge">Session saved</span>
             </div>
 
-            <!-- 2. Dual LCD Readout + Real PCM Waveform + A-B Loop -->
             <div class="lcd-grid">
               <div class="lcd-cell">
                 <span class="lcd-label">Pitch</span>
@@ -172,10 +183,16 @@
             </div>
 
             <div class="waveform-stage">
+              <div id="spectrum-backdrop" class="spectrum-backdrop" aria-hidden="true"></div>
               <div id="loop-window" class="loop-window" aria-hidden="true"></div>
-              <span id="loop-pin-a" class="loop-pin loop-pin-a" aria-hidden="true">A</span>
-              <span id="loop-pin-b" class="loop-pin loop-pin-b" aria-hidden="true">B</span>
-              <div id="waveform-bars" class="waveform-bars" role="img" aria-label="Track amplitude waveform with active A to B loop region"></div>
+              <span id="loop-pin-a" class="loop-pin loop-pin-a" aria-hidden="true">S</span>
+              <span id="loop-pin-b" class="loop-pin loop-pin-b" aria-hidden="true">E</span>
+              <div id="clip-overlay" class="clip-overlay" hidden aria-hidden="true">
+                <span class="clip-pill is-cut">Cut 0:00–0:18</span>
+                <span class="clip-pill is-back">Back +2</span>
+                <span class="clip-pill is-vocal">Vocal 0.85x</span>
+              </div>
+              <div id="waveform-bars" class="waveform-bars" role="img" aria-label="Track amplitude waveform"></div>
             </div>
 
             <div class="waveform-footer">
@@ -185,38 +202,28 @@
                   <span>A-B Loop On</span>
                 </button>
               </div>
-
               <div class="chip-row studio-only-block">
-                <button type="button" class="chip-btn" data-cue-index="2">
-                  <svg class="icon-inline" width="13" height="13" aria-hidden="true"><use href="#ico-bookmark"></use></svg>
-                  <span>Intro</span>
-                </button>
-                <button type="button" class="chip-btn" data-cue-index="10">
-                  <svg class="icon-inline" width="13" height="13" aria-hidden="true"><use href="#ico-bookmark"></use></svg>
-                  <span>Chorus</span>
-                </button>
-                <button type="button" class="chip-btn" data-cue-index="25">
-                  <svg class="icon-inline" width="13" height="13" aria-hidden="true"><use href="#ico-bookmark"></use></svg>
-                  <span>Solo</span>
+                <button type="button" id="clip-mode-toggle" class="chip-btn" aria-pressed="false">
+                  <svg class="icon-inline" width="13" height="13" aria-hidden="true"><use href="#ico-cut"></use></svg>
+                  <span>Classic Mode</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- 3. Pitch, Cents, Tempo & Listening Mode Console -->
           <div class="console-card">
             <div class="fader-group">
               <div class="fader-header">
-                <label for="pitch-slider">Pitch Shift (Semitones)</label>
+                <label for="pitch-slider">Pitch Control</label>
                 <span class="fader-range-hint">-12 ST to +12 ST</span>
               </div>
               <input id="pitch-slider" class="console-slider" type="range" min="-12" max="12" step="1" value="-2">
-              <div class="chip-row" role="group" aria-label="Quick interval presets">
-                <button type="button" class="chip-btn" data-preset-st="-7" aria-pressed="false">5th Down</button>
-                <button type="button" class="chip-btn" data-preset-st="-2" aria-pressed="true">-2 ST</button>
-                <button type="button" class="chip-btn" data-preset-st="0" aria-pressed="false">Original</button>
-                <button type="button" class="chip-btn" data-preset-st="5" aria-pressed="false">4th Up</button>
-                <button type="button" class="chip-btn" data-preset-st="12" aria-pressed="false">+1 Oct</button>
+              <div class="chip-row" role="group" aria-label="Quick semitone presets">
+                <button type="button" class="chip-btn" data-preset-st="-12" aria-pressed="false">-12</button>
+                <button type="button" class="chip-btn" data-preset-st="-2" aria-pressed="true">-2</button>
+                <button type="button" class="chip-btn" data-preset-st="0" aria-pressed="false">0</button>
+                <button type="button" class="chip-btn" data-preset-st="2" aria-pressed="false">+2</button>
+                <button type="button" class="chip-btn" data-preset-st="12" aria-pressed="false">+12</button>
               </div>
             </div>
 
@@ -230,18 +237,17 @@
 
             <div class="fader-group">
               <div class="fader-header">
-                <label for="tempo-slider">Speed (Independent Tempo)</label>
+                <label for="tempo-slider">Speed (Tempo)</label>
                 <span class="fader-range-hint">0.50x to 1.50x</span>
               </div>
               <input id="tempo-slider" class="console-slider" type="range" min="50" max="150" step="5" value="85">
             </div>
 
             <div class="studio-bar studio-only-block">
-              <div class="chip-row" role="group" aria-label="Studio listening modes">
+              <div class="chip-row" role="group" aria-label="Studio AI tracks">
                 <button type="button" class="chip-btn" data-listen-mode="Original" aria-pressed="false">Original</button>
                 <button type="button" class="chip-btn" data-listen-mode="Backing" aria-pressed="true">Backing · AI</button>
                 <button type="button" class="chip-btn" data-listen-mode="Vocals" aria-pressed="false">Vocals</button>
-                <button type="button" class="chip-btn" data-listen-mode="Bass" aria-pressed="false">Bass</button>
               </div>
               <span id="export-preview" class="export-pill">Export: midnight_-2st_85pct_backing_clip_0105-0142.m4a</span>
             </div>
@@ -254,99 +260,85 @@
       </div>
     </section>
 
-    <!-- Design Philosophy -->
-    <section class="section section-alt">
+    <!-- Real Device Screenshots Showcase -->
+    <section id="screenshots" class="section section-alt">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Design Principles</span>
-          <h2 class="section-title">Three seconds from opening a song to rehearsing.</h2>
-          <p class="section-lead">
-            Casual music players can only play back. Traditional DAWs make you create projects, configure sample rates, and manage timelines before playing a single bar. Quaver turns studio DSP into calm musical intuition.
-          </p>
+        <div class="gallery-header-row">
+          <div class="section-header">
+            <span class="section-eyebrow">Real v2.1 Interface</span>
+            <h2 class="section-title">Edge-to-edge Material 3, crafted for one-handed practice.</h2>
+            <p class="section-lead">
+              Captured directly on Pixel 9a. Calm light and dark surfaces, floating transport dock, and zero clutter.
+            </p>
+          </div>
+          <div class="edition-switch" role="group" aria-label="Screenshot edition">
+            <button type="button" class="edition-btn" data-gallery-tab="studio" aria-pressed="true">Quaver Studio</button>
+            <button type="button" class="edition-btn" data-gallery-tab="basic" aria-pressed="false">Quaver Basic</button>
+          </div>
         </div>
 
-        <ul class="card-grid-4" role="list">
-          <li class="feature-card">
-            <div class="card-icon is-basic" aria-hidden="true">
-              <svg class="icon-inline" width="22" height="22"><use href="#ico-check"></use></svg>
-            </div>
-            <h3 class="card-title">No Crippleware in Basic</h3>
-            <p class="card-body">
-              Quaver Basic is a complete everyday practice instrument: full semitone shifting, musical presets, independent <code>0.50x–1.50x</code> tempo, A-B looping, real PCM waveform, and recent tracks—with zero bundled AI runtime bloat.
-            </p>
-          </li>
+        <div class="screenshot-grid" data-gallery-panel="studio">
+          <figure class="screenshot-card">
+            <img src="./assets/studio-player.png" alt="Quaver Studio light mode player" loading="lazy">
+            <figcaption class="screenshot-caption">
+              <strong>Pitch, Tempo &amp; Waveform</strong>
+              <span>Independent semitones, fine-tune cents, and speed presets.</span>
+            </figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="./assets/studio-stems-dark.png" alt="Quaver Studio dark mode with AI track splitting" loading="lazy">
+            <figcaption class="screenshot-caption">
+              <strong>On-Device AI Stems</strong>
+              <span>Switch Original, Backing, and Vocals live in Dark Mode.</span>
+            </figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="./assets/studio-clips.png" alt="Quaver Studio Clip Mode arrangement" loading="lazy">
+            <figcaption class="screenshot-caption">
+              <strong>Clip Mode Arrangement</strong>
+              <span>Cut intros or override stems, pitch, and speed per section.</span>
+            </figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="./assets/studio-export.png" alt="Quaver Studio offline export sheet" loading="lazy">
+            <figcaption class="screenshot-caption">
+              <strong>Studio Offline Export</strong>
+              <span>Render full tracks, edited cuts, or clips to M4A &amp; WAV.</span>
+            </figcaption>
+          </figure>
+        </div>
 
-          <li class="feature-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg class="icon-inline" width="22" height="22"><use href="#ico-bookmark"></use></svg>
-            </div>
-            <h3 class="card-title">Zero Project Overhead</h3>
-            <p class="card-body">
-              Never save or manage a <code>.project</code> file again. Quaver Studio automatically remembers every song's semitones, cents, tempo, listening mode, A-B loop bounds, and named section markers across restarts.
-            </p>
-          </li>
-
-          <li class="feature-card">
-            <div class="card-icon is-loop" aria-hidden="true">
-              <svg class="icon-inline" width="22" height="22"><use href="#ico-loop"></use></svg>
-            </div>
-            <h3 class="card-title">One-Screen Calm Console</h3>
-            <p class="card-body">
-              Waveform seeking, pitch, speed, A-B loop, and transport stay immediately reachable on one screen. Secondary adjustments like cent fine-tuning and export codecs stay neatly folded until you need them.
-            </p>
-          </li>
-
-          <li class="feature-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg class="icon-inline" width="22" height="22"><use href="#ico-shield"></use></svg>
-            </div>
-            <h3 class="card-title">100% Local &amp; Private</h3>
-            <p class="card-body">
-              All waveform extraction, pitch/tempo DSP, STFT masking, neural stem separation, and M4A/WAV rendering run strictly on your device. Your rehearsal recordings and backing tracks never touch a server.
-            </p>
-          </li>
-        </ul>
+        <div class="screenshot-grid" data-gallery-panel="basic" hidden>
+          <figure class="screenshot-card">
+            <img src="./assets/basic-player.png" alt="Quaver Basic light mode player" loading="lazy">
+            <figcaption class="screenshot-caption">
+              <strong>Fast Key &amp; Speed Control</strong>
+              <span>Everything you need for daily rehearsal in a compact app.</span>
+            </figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="./assets/basic-dark.png" alt="Quaver Basic dark mode player" loading="lazy">
+            <figcaption class="screenshot-caption">
+              <strong>Adaptive Dark Mode</strong>
+              <span>Easy on the eyes for stage, studio, or late-night practice.</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Core Features -->
+    <!-- Core Features v2.1 -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">What's New in v2.0</span>
-          <h2 class="section-title">Precision audio tools tuned for singers, instrumentalists, and teachers.</h2>
+          <span class="section-eyebrow">What's New in v2.1</span>
+          <h2 class="section-title">Studio-grade DSP without DAW friction.</h2>
           <p class="section-lead">
-            Rebuilt with Material 3 Expressive motion, cached real-amplitude waveforms, and a hybrid two-tier listening engine.
+            Open any audio file and start rehearsing in three seconds—on Android, iOS, or Desktop.
           </p>
         </div>
 
         <ul class="card-grid-2" role="list">
-          <li class="feature-card">
-            <div class="card-badge-row">
-              <div class="card-icon is-basic" aria-hidden="true">
-                <svg class="icon-inline" width="22" height="22"><use href="#ico-play"></use></svg>
-              </div>
-              <span class="tier-tag is-free">Basic + Studio</span>
-            </div>
-            <h3 class="card-title">Semitone Transpose &amp; ±50¢ Fine-Tuning</h3>
-            <p class="card-body">
-              Transpose any song from <code>-12 ST</code> to <code>+12 ST</code> without altering speed, or jump directly to musical intervals (<code>-1 ST</code>, <code>-2 ST</code>, 4th, 5th, Octave). Practicing with vintage recordings or non-440 Hz ensembles? Quaver Studio adds 1-cent resolution (<code>±50¢</code>) fine-tuning.
-            </p>
-          </li>
-
-          <li class="feature-card">
-            <div class="card-badge-row">
-              <div class="card-icon is-loop" aria-hidden="true">
-                <svg class="icon-inline" width="22" height="22"><use href="#ico-wave"></use></svg>
-              </div>
-              <span class="tier-tag is-free">Basic + Studio</span>
-            </div>
-            <h3 class="card-title">Real PCM Waveform, A-B Loop &amp; Cue Markers</h3>
-            <p class="card-body">
-              See real song dynamics—quiet intros, drum drops, and chorus peaks—extracted in the background and cached for instant reload. Frame any solo with A-B loop pins at <code>0.50x</code> speed, and drop named Studio markers (<em>Intro</em>, <em>Chorus</em>, <em>Bridge</em>, <em>Solo</em>) for one-tap recall.
-            </p>
-          </li>
-
           <li class="feature-card">
             <div class="card-badge-row">
               <div class="card-icon" aria-hidden="true">
@@ -354,9 +346,35 @@
               </div>
               <span class="tier-tag">Studio</span>
             </div>
-            <h3 class="card-title">Scenario Listening Modes &amp; On-Device AI Stems</h3>
+            <h3 class="card-title">On-Device AI Track Splitting</h3>
             <p class="card-body">
-              Switch effortlessly between <strong>Original</strong>, <strong>Backing</strong>, <strong>Vocals</strong>, and <strong>Bass</strong>. Every device gets instant zero-download 2048-point Hann COLA STFT frequency masking; capable devices can enable on-demand 2-stem <strong>MDX-Net AI separation</strong> running in constant <code>O(1)</code> streaming memory.
+              Separate any song into clean <strong>Vocals</strong> and <strong>Backing</strong> stems using MIT-licensed MDX-Net—running locally via Apple CoreML (Neural Engine / GPU) on iOS and ONNX Runtime / QNN on Android &amp; Desktop, with a 10-track LRU cache for instant reopen.
+            </p>
+          </li>
+
+          <li class="feature-card">
+            <div class="card-badge-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg class="icon-inline" width="22" height="22"><use href="#ico-cut"></use></svg>
+              </div>
+              <span class="tier-tag">Studio</span>
+            </div>
+            <h3 class="card-title">Clip Mode &amp; Section Arrangement</h3>
+            <p class="card-body">
+              Pinch-to-zoom on the waveform with smart endpoint snapping to <strong>Cut</strong> intros/outros, switch specific verses or choruses to <strong>Backing</strong> or <strong>Vocals</strong>, or apply per-clip <strong>Pitch &amp; Tempo overrides</strong> automatically during playback.
+            </p>
+          </li>
+
+          <li class="feature-card">
+            <div class="card-badge-row">
+              <div class="card-icon is-basic" aria-hidden="true">
+                <svg class="icon-inline" width="22" height="22"><use href="#ico-play"></use></svg>
+              </div>
+              <span class="tier-tag is-free">Basic + Studio</span>
+            </div>
+            <h3 class="card-title">Independent Pitch, Speed &amp; Live Spectrum</h3>
+            <p class="card-body">
+              Transpose from <code>-12 ST</code> to <code>+12 ST</code> (plus <code>±50¢</code> fine-tuning in Studio) and adjust speed from <code>0.50x</code> to <code>1.50x</code> independently, backed by a real PCM waveform, live FFT spectrum, and hands-free A-B looping.
             </p>
           </li>
 
@@ -367,9 +385,9 @@
               </div>
               <span class="tier-tag">Studio</span>
             </div>
-            <h3 class="card-title">What-You-Hear Clip &amp; Backing Export</h3>
+            <h3 class="card-title">Offline M4A &amp; WAV Export + Per-Track Memory</h3>
             <p class="card-body">
-              Export either the <strong>Full Track</strong> or your <strong>Selected A-B Clip Only</strong> as high-efficiency <code>.m4a</code> or uncompressed <code>.wav</code>. Exports preserve your exact semitones, cents, tempo, and active vocal/backing stem—reusing cached AI stems directly without re-running DSP.
+              Export full tracks, A-B clips, or cut-arranged audio to M4A (128k–320k) or lossless WAV. Every song automatically remembers its tuning, speed, loop bounds, and clips across restarts—no project files required.
             </p>
           </li>
         </ul>
@@ -580,43 +598,40 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Transparent Roadmap</span>
-          <h2 class="section-title">Where Quaver Studio is headed next.</h2>
+          <h2 class="section-title">Built in the open for working musicians.</h2>
           <p class="section-lead">
-            Every release adds musician-first capability without ever turning the interface into a cluttered mixing desk.
+            Every update deepens practice capability while keeping the interface calm and fast.
           </p>
         </div>
 
         <ul class="card-grid-3" role="list">
           <li class="feature-card">
-            <span class="roadmap-status is-live">v2.0 · Live Now</span>
-            <h3 class="card-title">Pocket Studio Foundation</h3>
+            <span class="roadmap-status is-live">v2.1 · Live Now</span>
+            <h3 class="card-title">AI Stems, Clip Mode &amp; Live Spectrum</h3>
             <ul class="bullet-list">
-              <li>Per-track session memory &amp; recent tracks</li>
-              <li>Real PCM amplitude waveform &amp; named cue markers</li>
-              <li>Full-track &amp; A-B clip export (<code>.m4a</code> / <code>.wav</code>)</li>
-              <li>Tier 1 STFT listening modes &amp; <code>O(1)</code> streaming 2-stem AI separation</li>
-              <li>Material 3 Expressive UI across 13 languages</li>
+              <li>On-device AI vocal/backing separation on iOS (CoreML), Android (ONNX/QNN), and Desktop</li>
+              <li>Clip Mode section arrangement (Cut, Backing, Vocals, per-clip pitch &amp; tempo)</li>
+              <li>Live FFT spectrum backdrop &amp; edge-to-edge Material 3 UI</li>
+              <li>Light / Dark / System theme settings &amp; 13 languages</li>
             </ul>
           </li>
 
           <li class="feature-card">
-            <span class="roadmap-status">v2.1 · Next Release</span>
-            <h3 class="card-title">Musical Semantics &amp; Full-Format Desktop</h3>
+            <span class="roadmap-status">v2.2 · Next Up</span>
+            <h3 class="card-title">Full Segmented Export &amp; Musical Readouts</h3>
             <ul class="bullet-list">
-              <li>Desktop native <code>MP3</code>, <code>M4A</code>, <code>FLAC</code>, and <code>OGG</code> decoding</li>
-              <li>iOS hosted CoreML stem bundle &amp; compact INT8 mobile models with SHA-256 resume</li>
-              <li>Guide-vocal bleed toggle (<code>0%</code> / <code>20%</code> / <code>40%</code>) for vocal practice</li>
-              <li>Automatic Key &amp; BPM readout (e.g. <code>C → B♭</code>, <code>120 → 96 BPM</code>) with one-tap calibration &amp; 4-beat Count-in</li>
+              <li>1:1 multi-segment stem &amp; pitch/tempo rendering in Export Edited</li>
+              <li>Guide-vocal bleed control for vocalists</li>
+              <li>Automatic Key &amp; BPM detection with 4-beat count-in</li>
             </ul>
           </li>
 
           <li class="feature-card">
-            <span class="roadmap-status">v2.2+ · Planned</span>
-            <h3 class="card-title">Practice Sets &amp; 4-Stem Desktop Pro</h3>
+            <span class="roadmap-status">v2.3+ · Planned</span>
+            <h3 class="card-title">Practice Sets &amp; 4-Stem Pro</h3>
             <ul class="bullet-list">
-              <li>Lightweight <strong>Practice Sets</strong> grouping setlists where every song recalls its own key, tempo, and cues</li>
-              <li>Fast previous/next setlist switching for gig rehearsals and vocal lessons</li>
-              <li>Exploratory 4-stem (Vocals / Drums / Bass / Other) separation for Desktop &amp; flagship tablets</li>
+              <li>Lightweight setlists recalling per-song key, tempo, and clips</li>
+              <li>4-stem separation (Vocals / Drums / Bass / Other) on Desktop &amp; flagship devices</li>
             </ul>
           </li>
         </ul>
