@@ -24,6 +24,9 @@
     <symbol id="ico-menu" viewBox="0 0 24 24">
       <path fill="currentColor" d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"/>
     </symbol>
+    <symbol id="ico-globe" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.6 15.6 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6A15.6 15.6 0 0 0 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.6a15.6 15.6 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -31,10 +34,28 @@
       <a class="site-brand" href="./">
         <img class="brand-mark" src="./quaver.svg" alt="" width="32" height="32">
         <span>Quaver</span>
-        <span class="version-pill">v2.1</span>
       </a>
 
       <div class="header-actions">
+        <label class="lang-picker" aria-label="Language">
+          <svg class="icon-inline" width="15" height="15" aria-hidden="true"><use href="#ico-globe"></use></svg>
+          <select id="lang-select" class="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文（台灣）</option>
+            <option value="zh-HK">繁體中文（港澳）</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+            <option value="ru">Русский</option>
+            <option value="ar">العربية</option>
+          </select>
+        </label>
+
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
           <svg class="icon-inline" width="16" height="16" aria-hidden="true"><use href="#ico-theme"></use></svg>
           <span id="theme-label">System</span>
@@ -49,17 +70,17 @@
             aria-controls="site-menu"
           >
             <svg class="icon-inline" width="18" height="18" aria-hidden="true"><use href="#ico-menu"></use></svg>
-            <span>Menu</span>
+            <span data-i18n="nav.menu">Menu</span>
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="./">Overview</a></li>
-            <li><a href="./#screenshots">Screenshots</a></li>
-            <li><a href="./#features">Features</a></li>
-            <li><a href="./#editions">Basic vs Studio</a></li>
-            <li><a href="./privacy-policy.html" aria-current="page">Privacy</a></li>
-            <li><a href="./terms.html">Terms</a></li>
-            <li><a class="nav-cta" href="./#download">Get Quaver</a></li>
+            <li><a href="./" data-i18n="nav.overview">Overview</a></li>
+            <li><a href="./#quaver">Quaver</a></li>
+            <li><a href="./#studio">Quaver Studio</a></li>
+            <li><a href="./#editions" data-i18n="nav.compare">Compare</a></li>
+            <li><a href="./privacy-policy.html" aria-current="page" data-i18n="nav.privacy">Privacy</a></li>
+            <li><a href="./terms.html" data-i18n="nav.terms">Terms</a></li>
+            <li><a class="nav-cta" href="./#download" data-i18n="nav.getQuaver">Get Quaver</a></li>
           </ul>
         </nav>
       </div>
@@ -86,12 +107,12 @@
     <section class="prose-section">
       <h2>1. Interpretation and Definitions</h2>
       <p>
-        This Privacy Policy describes our policies and procedures regarding your information when you use <strong>Quaver</strong> and <strong>Quaver Studio</strong> ("the Application" or "the Service") across Android, iOS, and Desktop platforms.
+        This Privacy Policy describes our policies and procedures regarding your information when you use <strong>Quaver</strong> and <strong>Quaver Studio</strong> ("the Application" or "the Service") across Android and iOS platforms.
       </p>
       <ul>
-        <li><strong>Application</strong> refers to the software programs named <em>Quaver</em> (<code>org.taosha.quaver</code>) and <em>Quaver Studio</em> (<code>org.taosha.quaver.studio</code>).</li>
+        <li><strong>Application</strong> refers to the software programs named <em>Quaver</em> and <em>Quaver Studio</em>.</li>
         <li><strong>Company</strong> (referred to as "We", "Us", or "Our") refers to the Quaver Studio project team.</li>
-        <li><strong>Device</strong> means any electronic device capable of running the Application, such as an Android phone or tablet, iPhone, iPad, or desktop computer.</li>
+        <li><strong>Device</strong> means any electronic device capable of running the Application, such as an Android phone or tablet, iPhone, or iPad.</li>
         <li><strong>Personal Data</strong> means any information that relates to an identified or identifiable individual.</li>
       </ul>
     </section>
@@ -108,10 +129,10 @@
         All audio playback, pitch shifting (semitones and cents), independent tempo control, waveform peak extraction, live spectrum visualization, clip arrangement, AI vocal/backing stem separation, and M4A/WAV audio exports run locally on your Device:
       </p>
       <ul>
-        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (Android Persistable URI permissions, Desktop file paths, or local imported copies stored inside the app's sandboxed <code>Documents/quaver_imports/</code> folder on iOS), waveform peaks, A-B loop ranges, clip arrangements, and per-track tuning settings are stored exclusively on your Device.</li>
+        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (Android Persistable URI permissions or local imported copies stored inside the app's sandboxed <code>Documents/quaver_imports/</code> folder on iOS), waveform peaks, A-B loop ranges, clip arrangements, and per-track tuning settings are stored exclusively on your Device.</li>
         <li><strong>On-Device AI Stem Separation (Quaver Studio):</strong>
           <ul>
-            <li>On <strong>Android &amp; Desktop</strong>, if you choose to enable AI track splitting, the Application downloads the open-source neural network model weights directly to your Device over HTTPS from public model mirrors (such as Hugging Face or GitHub Releases).</li>
+            <li>On <strong>Android</strong>, if you choose to enable AI track splitting, the Application downloads the open-source neural network model weights directly to your Device over HTTPS from public model mirrors (such as Hugging Face or GitHub Releases).</li>
             <li>On <strong>iOS</strong>, Quaver Studio uses an on-device CoreML model bundled with the app (or downloaded locally when configured) running on Apple Neural Engine / GPU / CPU.</li>
             <li>Your audio files are <strong>never</strong> uploaded to any server. Separated vocal and backing stems are cached locally on your Device (automatically pruned via an LRU cache of up to 10 recent tracks) for instant reopening and export.</li>
           </ul>
@@ -125,7 +146,7 @@
       <ul>
         <li><strong>Audio File Selection:</strong> Used solely so you can choose local audio files on your Device to play, practice, arrange, and export. The Application only accesses files you explicitly pick or open with Quaver, and writes exported files only to destinations you select or share.</li>
         <li><strong>Foreground Playback, Background AI Processing &amp; Notifications:</strong> Used to maintain uninterrupted audio playback with lock-screen/notification controls, and (in Quaver Studio) to display progress or completion alerts for background on-device AI track separation.</li>
-        <li><strong>Network Access (Quaver Studio on Android &amp; Desktop, user-initiated only):</strong> Used solely to download the optional on-device AI vocal/backing separation model when you explicitly confirm the download. No audio, usage metrics, or device identifiers are transmitted by Us.</li>
+        <li><strong>Network Access (Quaver Studio on Android, user-initiated only):</strong> Used solely to download the optional on-device AI vocal/backing separation model when you explicitly confirm the download. No audio, usage metrics, or device identifiers are transmitted by Us.</li>
       </ul>
     </section>
 
@@ -178,7 +199,9 @@
       <nav aria-label="Footer">
         <ul class="footer-links">
           <li><a href="./">Overview</a></li>
-          <li><a href="./#editions">Basic vs Studio</a></li>
+          <li><a href="./#quaver">Quaver</a></li>
+          <li><a href="./#studio">Quaver Studio</a></li>
+          <li><a href="./#editions">Compare</a></li>
           <li><a href="./privacy-policy.html" aria-current="page">Privacy Policy</a></li>
           <li><a href="./terms.html">Terms of Service</a></li>
           <li><a href="mailto:quaverstudiox@gmail.com">Contact</a></li>

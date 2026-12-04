@@ -1,3 +1,55 @@
+import { TRANSLATIONS, detectInitialLanguage, resolveLanguage } from "./i18n.js";
+
+let activeLang = "en";
+const langListeners = [];
+
+function t(key) {
+  return TRANSLATIONS[activeLang]?.[key] ?? TRANSLATIONS.en[key] ?? key;
+}
+
+function applyLanguage(lang, { persist = true } = {}) {
+  activeLang = resolveLanguage(lang);
+  if (persist) {
+    localStorage.setItem("quaver_site_lang", activeLang);
+  }
+
+  document.documentElement.lang = activeLang;
+  document.documentElement.dir = activeLang === "ar" ? "rtl" : "ltr";
+
+  const select = document.getElementById("lang-select");
+  if (select && select.value !== activeLang) {
+    select.value = activeLang;
+  }
+
+  if (document.getElementById("practice-console")) {
+    document.title = t("meta.title");
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute("content", t("meta.description"));
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const val = t(el.dataset.i18n);
+    if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const val = t(el.dataset.i18nHtml);
+    if (val) el.innerHTML = val;
+  });
+
+  langListeners.forEach((fn) => fn(activeLang));
+}
+
+function initLanguageSwitcher() {
+  const select = document.getElementById("lang-select");
+  const initial = detectInitialLanguage();
+  applyLanguage(initial, { persist: false });
+
+  select?.addEventListener("change", () => {
+    applyLanguage(select.value, { persist: true });
+  });
+}
+
 // 1. Theme Mode (System / Light / Dark) persisted in localStorage
 function initThemeToggle() {
   const root = document.documentElement;
@@ -5,7 +57,6 @@ function initThemeToggle() {
   const label = document.getElementById("theme-label");
   const STORAGE_KEY = "quaver_site_theme";
   const order = ["system", "light", "dark"];
-  const labels = { system: "System", light: "Light", dark: "Dark" };
 
   let current = localStorage.getItem(STORAGE_KEY) || "system";
   if (!order.includes(current)) current = "system";
@@ -16,10 +67,12 @@ function initThemeToggle() {
     } else {
       root.setAttribute("data-theme", current);
     }
-    if (label) label.textContent = labels[current];
-    if (btn) btn.setAttribute("aria-label", `Theme: ${labels[current]}. Click to switch.`);
+    const labelText = t(`theme.${current}`);
+    if (label) label.textContent = labelText;
+    if (btn) btn.setAttribute("aria-label", `${labelText}`);
   };
 
+  langListeners.push(apply);
   apply();
   btn?.addEventListener("click", () => {
     current = order[(order.indexOf(current) + 1) % order.length];
@@ -36,7 +89,7 @@ function initSiteNav() {
   if (!header || !inner || !menu) return;
 
   const syncLayout = () => {
-    const isWide = window.innerWidth >= 900;
+    const isWide = window.innerWidth >= 960;
     if (isWide) {
       header.classList.add("is-wide");
       menu.removeAttribute("popover");
@@ -57,24 +110,7 @@ function initSiteNav() {
   });
 }
 
-// 3. Real Screenshot Gallery Switcher (Studio vs Basic)
-function initScreenshotGallery() {
-  const tabs = document.querySelectorAll("[data-gallery-tab]");
-  const grids = document.querySelectorAll("[data-gallery-panel]");
-  if (!tabs.length) return;
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.galleryTab;
-      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
-      grids.forEach((panel) => {
-        panel.hidden = panel.dataset.galleryPanel !== target;
-      });
-    });
-  });
-}
-
-// 4. Interactive Quaver v2.1 Pocket Practice Console (with Live Spectrum + Clip Mode)
+// 3. Interactive Quaver Pocket Practice Console (with Live Spectrum + Clip Mode)
 function initPracticeConsole() {
   const consoleEl = document.getElementById("practice-console");
   if (!consoleEl) return;
@@ -87,7 +123,9 @@ function initPracticeConsole() {
   const pitchReadout = document.getElementById("lcd-pitch");
   const tempoReadout = document.getElementById("lcd-tempo");
   const memoryBadge = document.getElementById("memory-badge");
-  const exportPreview = document.getElementById("export-preview");
+  const exportStem = document.getElementById("export-stem");
+  const exportActionBtn = document.getElementById("export-action-btn");
+  const exportBtnLabel = document.getElementById("export-btn-label");
   const auditionBtn = document.getElementById("audition-btn");
   const auditionLabel = document.getElementById("audition-label");
   const loopToggle = document.getElementById("loop-toggle");
@@ -119,6 +157,7 @@ function initPracticeConsole() {
     listeningMode: "Backing",
     playhead: 12,
     isPlaying: false,
+    justExported: false,
   };
 
   const barEls = peaks.map((peak) => {
@@ -167,18 +206,22 @@ function initPracticeConsole() {
       : "";
     pitchReadout.textContent = `${stText}${centsText}`;
     tempoReadout.textContent = `${state.tempo.toFixed(2)}x`;
-    memoryBadge.textContent = isStudio ? "Session saved" : "Recent tracks";
+    memoryBadge.textContent = isStudio ? t("console.sessionSaved") : t("console.recentTracks");
+    auditionLabel.textContent = state.isPlaying ? t("console.stopAudition") : t("console.audition");
+    if (exportBtnLabel) {
+      exportBtnLabel.textContent = state.justExported ? t("console.saved") : t("console.export");
+    }
 
     const showLoop = state.loopEnabled && !state.clipMode;
     loopToggle.setAttribute("aria-pressed", String(showLoop));
-    loopToggle.querySelector("span").textContent = showLoop ? "A-B Loop On" : "A-B Loop Off";
+    loopToggle.querySelector("span").textContent = showLoop ? t("console.loopOn") : t("console.loopOff");
     loopWindow.hidden = !showLoop;
     loopPinA.hidden = !showLoop;
     loopPinB.hidden = !showLoop;
 
     if (clipModeToggle) {
       clipModeToggle.setAttribute("aria-pressed", String(state.clipMode));
-      clipModeToggle.querySelector("span").textContent = state.clipMode ? "Clip Mode" : "Classic Mode";
+      clipModeToggle.querySelector("span").textContent = state.clipMode ? t("console.clipMode") : t("console.classicMode");
     }
     if (clipOverlay) clipOverlay.hidden = !state.clipMode;
 
@@ -195,7 +238,9 @@ function initPracticeConsole() {
     const stSlug = `${state.semitones >= 0 ? "+" : ""}${state.semitones}st`;
     const tempoSlug = `${Math.round(state.tempo * 100)}pct`;
     const modeSlug = state.listeningMode.toLowerCase();
-    exportPreview.textContent = `Export: midnight_${stSlug}_${tempoSlug}_${modeSlug}_${scopeSlug}.m4a`;
+    if (exportStem) {
+      exportStem.textContent = `champ_de_tournesol_${stSlug}_${tempoSlug}_${modeSlug}_${scopeSlug}`;
+    }
 
     barEls.forEach((bar, idx) => {
       const inLoop = showLoop && idx >= LOOP_START && idx <= LOOP_END;
@@ -280,7 +325,7 @@ function initPracticeConsole() {
     }
     updateSpectrum(false);
     auditionBtn.setAttribute("aria-pressed", "false");
-    auditionLabel.textContent = "Audition Console";
+    auditionLabel.textContent = t("console.audition");
   };
 
   auditionBtn.addEventListener("click", async () => {
@@ -294,7 +339,7 @@ function initPracticeConsole() {
     if (audioCtx.state === "suspended") await audioCtx.resume();
     state.isPlaying = true;
     auditionBtn.setAttribute("aria-pressed", "true");
-    auditionLabel.textContent = "Stop Audition";
+    auditionLabel.textContent = t("console.stopAudition");
     triggerStep();
   });
 
@@ -327,10 +372,24 @@ function initPracticeConsole() {
     renderState();
   }));
 
+  let exportResetTimer = null;
+  exportActionBtn?.addEventListener("click", () => {
+    if (exportResetTimer) clearTimeout(exportResetTimer);
+    state.justExported = true;
+    exportActionBtn.classList.add("is-exported");
+    renderState();
+    exportResetTimer = window.setTimeout(() => {
+      state.justExported = false;
+      exportActionBtn.classList.remove("is-exported");
+      renderState();
+    }, 1600);
+  });
+
+  langListeners.push(renderState);
   renderState();
 }
 
+initLanguageSwitcher();
 initThemeToggle();
 initSiteNav();
-initScreenshotGallery();
 initPracticeConsole();
