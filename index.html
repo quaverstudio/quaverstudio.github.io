@@ -214,8 +214,9 @@
             <div class="waveform-stage">
               <div id="spectrum-backdrop" class="spectrum-backdrop" aria-hidden="true"></div>
               <div id="loop-window" class="loop-window" aria-hidden="true"></div>
-              <span id="loop-pin-a" class="loop-pin loop-pin-a" aria-hidden="true">S</span>
-              <span id="loop-pin-b" class="loop-pin loop-pin-b" aria-hidden="true">E</span>
+              <span id="loop-pin-a" class="loop-pin loop-pin-a" aria-hidden="true">A</span>
+              <span id="loop-pin-b" class="loop-pin loop-pin-b" aria-hidden="true">B</span>
+              <span id="playhead-line" class="playhead-line" aria-hidden="true"></span>
               <div id="clip-overlay" class="clip-overlay" hidden aria-hidden="true">
                 <span class="clip-pill is-cut">Cut 0:00–0:18</span>
                 <span class="clip-pill is-back">Back +2</span>
@@ -232,10 +233,10 @@
                 </button>
               </div>
               <div class="chip-row studio-only-block">
-                <button type="button" id="clip-mode-toggle" class="chip-btn" aria-pressed="false">
-                  <svg class="icon-inline" width="13" height="13" aria-hidden="true"><use href="#ico-cut"></use></svg>
-                  <span>Classic Mode</span>
-                </button>
+                <select id="clip-mode-select" class="console-mode-select" aria-label="Studio mode">
+                  <option value="classic" data-i18n="console.classicMode">Classic Mode</option>
+                  <option value="clip" data-i18n="console.clipMode">Clip Mode</option>
+                </select>
               </div>
             </div>
           </div>

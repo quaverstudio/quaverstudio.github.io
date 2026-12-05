@@ -129,10 +129,11 @@ function initPracticeConsole() {
   const auditionBtn = document.getElementById("audition-btn");
   const auditionLabel = document.getElementById("audition-label");
   const loopToggle = document.getElementById("loop-toggle");
-  const clipModeToggle = document.getElementById("clip-mode-toggle");
+  const clipModeSelect = document.getElementById("clip-mode-select");
   const loopWindow = document.getElementById("loop-window");
   const loopPinA = document.getElementById("loop-pin-a");
   const loopPinB = document.getElementById("loop-pin-b");
+  const playheadLine = document.getElementById("playhead-line");
   const clipOverlay = document.getElementById("clip-overlay");
   const studioBlocks = consoleEl.querySelectorAll(".studio-only-block");
   const editionBtns = consoleEl.querySelectorAll("[data-set-edition]");
@@ -219,11 +220,14 @@ function initPracticeConsole() {
     loopPinA.hidden = !showLoop;
     loopPinB.hidden = !showLoop;
 
-    if (clipModeToggle) {
-      clipModeToggle.setAttribute("aria-pressed", String(state.clipMode));
-      clipModeToggle.querySelector("span").textContent = state.clipMode ? t("console.clipMode") : t("console.classicMode");
+    if (clipModeSelect) {
+      clipModeSelect.value = state.clipMode ? "clip" : "classic";
     }
     if (clipOverlay) clipOverlay.hidden = !state.clipMode;
+    if (playheadLine) {
+      const pct = Math.min(97, Math.max(3, (state.playhead / (peaks.length - 1)) * 100));
+      playheadLine.style.insetInlineStart = `${pct}%`;
+    }
 
     presetBtns.forEach((btn) => {
       const targetSt = Number(btn.dataset.presetSt);
@@ -363,8 +367,8 @@ function initPracticeConsole() {
     if (state.loopEnabled && (state.playhead < LOOP_START || state.playhead > LOOP_END)) state.playhead = LOOP_START;
     renderState();
   });
-  clipModeToggle?.addEventListener("click", () => {
-    state.clipMode = !state.clipMode;
+  clipModeSelect?.addEventListener("change", () => {
+    state.clipMode = clipModeSelect.value === "clip";
     renderState();
   });
   modeBtns.forEach((btn) => btn.addEventListener("click", () => {
