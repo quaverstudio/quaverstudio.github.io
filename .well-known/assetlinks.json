@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.taosha.quaver",
+      "sha256_cert_fingerprints": [
+        "CA:D5:2F:0B:03:93:F8:11:8D:DB:36:C6:AC:CE:E8:C3:63:76:6D:0B:00:72:4B:39:CA:8D:33:F5:8E:36:BA:C8"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.taosha.quaver.studio",
+      "sha256_cert_fingerprints": [
+        "00:79:6D:C0:2C:32:D0:65:BE:64:BF:01:6D:D4:EB:18:E8:01:C1:BD:1D:8C:0C:EF:14:28:5F:C2:E3:BB:BA:2D"
+      ]
+    }
+  }
+]
