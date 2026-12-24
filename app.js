@@ -4,8 +4,16 @@ let activeLang = "en";
 const langListeners = [];
 const themeListeners = [];
 
-function t(key) {
+export function t(key) {
   return TRANSLATIONS[activeLang]?.[key] ?? TRANSLATIONS.en[key] ?? key;
+}
+
+export function onLangChange(fn) {
+  langListeners.push(fn);
+}
+
+export function onThemeChange(fn) {
+  themeListeners.push(fn);
 }
 
 function applyLanguage(lang, { persist = true } = {}) {
@@ -22,7 +30,11 @@ function applyLanguage(lang, { persist = true } = {}) {
     select.value = activeLang;
   }
 
-  if (document.getElementById("practice-console")) {
+  if (document.querySelector('[data-page="studio"]')) {
+    document.title = t("studioPage.metaTitle");
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute("content", t("studioPage.metaDesc"));
+  } else if (document.getElementById("practice-console")) {
     document.title = t("meta.title");
     const descMeta = document.querySelector('meta[name="description"]');
     if (descMeta) descMeta.setAttribute("content", t("meta.description"));
