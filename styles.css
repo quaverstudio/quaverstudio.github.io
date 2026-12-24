@@ -714,7 +714,14 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.55rem;
+  }
+
+  .console-topbar-right {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .edition-switch {
@@ -737,6 +744,7 @@
     min-block-size: 2rem;
     border-radius: var(--radius-pill);
     cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
   }
 
   .edition-btn[aria-pressed="true"] {
@@ -747,17 +755,18 @@
   .audition-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.38rem 0.9rem;
-    min-block-size: 2.15rem;
+    gap: 0.38rem;
+    padding: 0.36rem 0.85rem;
+    min-block-size: 2.05rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--primary);
     background-color: var(--primary-container);
     color: var(--on-primary-container);
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
   }
 
   .audition-btn[aria-pressed="true"] {
@@ -769,15 +778,26 @@
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: clamp(0.8rem, 2vw, 0.95rem);
+    padding: clamp(0.78rem, 1.8vw, 0.95rem);
     display: grid;
-    gap: 0.75rem;
+    gap: 0.7rem;
     min-inline-size: 0;
     max-inline-size: 100%;
   }
 
   .console-card > * {
     min-inline-size: 0;
+  }
+
+  .studio-only-block[hidden],
+  .fader-group[hidden],
+  .guide-vocal-row[hidden],
+  .quick-extract-bar[hidden],
+  .clip-overlay[hidden],
+  .acoustic-focus-pill[hidden],
+  .acoustic-clip-summary[hidden],
+  .countin-beat-badge[hidden] {
+    display: none !important;
   }
 
   .track-strip {
@@ -802,8 +822,8 @@
   }
 
   .track-art {
-    inline-size: 2.4rem;
-    block-size: 2.4rem;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
     border-radius: var(--radius-sm);
     background-color: var(--primary-container);
     color: var(--on-primary-container);
@@ -816,7 +836,7 @@
     display: flex;
     white-space: nowrap;
     min-inline-size: 0;
-    font-size: 0.9375rem;
+    font-size: 0.92rem;
     font-weight: 700;
   }
 
@@ -826,7 +846,7 @@
   }
 
   .track-sub {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--ink-secondary);
     white-space: nowrap;
     overflow: hidden;
@@ -835,7 +855,7 @@
 
   .memory-badge {
     flex-shrink: 0;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 600;
     padding: 0.2rem 0.6rem;
     border-radius: var(--radius-pill);
@@ -845,285 +865,662 @@
     white-space: nowrap;
   }
 
-  .lcd-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-  }
-
-  .lcd-cell {
-    background-color: var(--surface-low);
+  /* Recessed Acoustic Display Window (v2.5.0) */
+  .acoustic-window {
+    position: relative;
+    background-color: color-mix(in oklab, var(--surface-low) 92%, #000 8%);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 0.5rem 0.75rem;
+    padding: 0.45rem 0.55rem 0.2rem;
+    box-shadow: inset 0 1.5px 4px rgb(0 0 0 / 0.08);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  :root[data-theme="dark"] .acoustic-window {
+    background-color: color-mix(in oklab, var(--bg-canvas) 82%, #000 18%);
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .acoustic-window {
+      background-color: color-mix(in oklab, var(--bg-canvas) 82%, #000 18%);
+      box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  .acoustic-hud {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
+    gap: 0.45rem;
+    min-block-size: 1.5rem;
+    position: relative;
+    z-index: 2;
   }
 
-  .lcd-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--ink-secondary);
+  .acoustic-hud-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
-  .lcd-value {
+  .acoustic-time {
     font-family: var(--font-mono);
-    font-size: 1.02rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+  }
+
+  .acoustic-clip-summary {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
     font-weight: 700;
     color: var(--primary);
   }
 
-  .waveform-stage {
-    position: relative;
-    background-color: var(--surface-low);
+  .acoustic-focus-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.24rem;
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 0.9rem 0.65rem 0.65rem;
-    overflow: hidden;
-  }
-
-  /* Live Spectrum Backdrop inside waveform card */
-  .spectrum-backdrop {
-    position: absolute;
-    inset-inline: 0.5rem;
-    inset-block-end: 0.2rem;
-    block-size: 2.2rem;
-    display: grid;
-    grid-template-columns: repeat(18, minmax(0, 1fr));
-    align-items: end;
-    gap: 4px;
-    pointer-events: none;
-    opacity: 0.28;
-    transition: opacity 0.25s ease;
-  }
-
-  .spectrum-backdrop.is-active {
-    opacity: 0.5;
-  }
-
-  .spectrum-col {
-    block-size: var(--spec, 12%);
-    border-radius: var(--radius-pill) var(--radius-pill) 0 0;
-    background-color: var(--primary);
-    transition: block-size 0.14s ease;
-  }
-
-  .loop-window {
-    position: absolute;
-    inset-block: 0.35rem;
-    inset-inline-start: 27%;
-    inline-size: 38%;
-    background-color: color-mix(in oklab, #c58b00 18%, transparent);
-    border-inline: 2px solid #c58b00;
-    border-radius: var(--radius-xs);
-    pointer-events: none;
-  }
-
-  .loop-window[hidden], .loop-pin[hidden], .clip-overlay[hidden], .studio-only-block[hidden] {
-    display: none;
-  }
-
-  .loop-pin {
-    position: absolute;
-    inset-block-start: 0.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    padding: 0.05rem 0.36rem;
-    border-radius: 0.28rem;
-    background-color: #c58b00;
-    color: #ffffff;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  :root[data-theme="dark"] .loop-window {
-    background-color: color-mix(in oklab, #f3c64f 18%, transparent);
-    border-inline-color: #f3c64f;
-  }
-
-  :root[data-theme="dark"] .loop-pin {
-    background-color: #f3c64f;
-    color: #2b1f00;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .loop-window {
-      background-color: color-mix(in oklab, #f3c64f 18%, transparent);
-      border-inline-color: #f3c64f;
-    }
-
-    :root:not([data-theme="light"]) .loop-pin {
-      background-color: #f3c64f;
-      color: #2b1f00;
-    }
-  }
-
-  .loop-pin-a { inset-inline-start: 27%; }
-  .loop-pin-b { inset-inline-start: calc(65% - 1.3rem); }
-
-  .playhead-line {
-    position: absolute;
-    inset-block: 0.8rem 0.45rem;
-    inset-inline-start: 34%;
-    inline-size: 2.5px;
+    background-color: var(--surface-card);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.69rem;
+    font-weight: 600;
+    padding: 0.14rem 0.5rem;
+    min-block-size: 1.4rem;
     border-radius: var(--radius-pill);
-    background-color: var(--primary);
-    z-index: 3;
-    pointer-events: none;
-    transition: inset-inline-start 0.14s linear;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 
-  .playhead-line::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -3px;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
-    inline-size: 7px;
-    block-size: 7px;
-    border-radius: var(--radius-pill);
-    background-color: var(--primary);
+  .acoustic-focus-pill[aria-pressed="true"] {
+    background-color: var(--loop-container);
+    color: var(--on-loop-container);
+    border-color: var(--loop-accent);
+  }
+
+  .acoustic-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 6.9rem;
+    cursor: ew-resize;
+    touch-action: none;
   }
 
   .console-mode-select {
     border: 1px solid var(--border-subtle);
-    background-color: var(--surface-low);
-    color: var(--ink-secondary);
+    background-color: var(--surface-card);
+    color: var(--ink-primary);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 600;
-    padding: 0.24rem 0.65rem;
-    min-block-size: 1.9rem;
+    padding: 0.28rem 0.68rem;
+    min-block-size: 2.05rem;
     border-radius: var(--radius-pill);
     cursor: pointer;
   }
 
   .clip-overlay {
-    position: absolute;
-    inset-block-start: 0.25rem;
-    inset-inline: 0.65rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.32rem;
+    margin-block-start: 0.2rem;
+    position: relative;
     z-index: 2;
-    pointer-events: none;
   }
 
   .clip-pill {
     font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.63rem;
     font-weight: 700;
-    padding: 0.08rem 0.42rem;
+    padding: 0.08rem 0.44rem;
     border-radius: var(--radius-pill);
     color: #fff;
+  }
+
+  :root[data-theme="dark"] .clip-pill {
+    color: #1c1318;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .clip-pill {
+      color: #1c1318;
+    }
   }
 
   .clip-pill.is-cut { background-color: var(--clip-cut); }
   .clip-pill.is-back { background-color: var(--clip-back); }
   .clip-pill.is-vocal { background-color: var(--clip-vocal); }
 
-  .waveform-bars {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(36, minmax(0, 1fr));
+  /* A-B Loop Toolbar + 1-Tap Quick Clip Extract */
+  .loop-toolbar {
+    display: flex;
     align-items: center;
-    gap: 3px;
-    block-size: 3.4rem;
+    gap: 0.45rem;
   }
 
-  .wave-bar {
-    inline-size: 100%;
-    block-size: var(--peak, 50%);
+  .loop-pill-group {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.22rem;
     border-radius: var(--radius-pill);
-    background-color: var(--border-strong);
-    opacity: 0.42;
-    transition: background-color 0.12s ease, opacity 0.12s ease;
-  }
-
-  .wave-bar.is-played { background-color: var(--primary); opacity: 0.95; }
-  .wave-bar.is-in-loop { background-color: var(--loop-accent); opacity: 0.92; }
-
-  .waveform-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    align-items: center;
-  }
-
-  .chip-btn {
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border-subtle);
     background-color: var(--surface-low);
-    color: var(--ink-primary);
-    font: inherit;
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 0.24rem 0.62rem;
-    min-block-size: 1.85rem;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
+    min-inline-size: 0;
+  }
+
+  .loop-pill-group[data-loop-active="true"] {
+    border-color: color-mix(in oklab, var(--loop-accent) 65%, var(--border-subtle));
+  }
+
+  .loop-point-btn {
+    flex: 1 1 0;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    justify-content: center;
+    gap: 0.38rem;
+    min-block-size: 1.9rem;
+    padding: 0.2rem 0.55rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-card);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .chip-btn.is-loop[aria-pressed="true"] {
+  .loop-pill-group[data-loop-active="true"] .loop-point-btn {
+    background-color: var(--loop-container);
+    color: var(--on-loop-container);
+  }
+
+  .loop-badge {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--loop-accent);
+    color: var(--bg-canvas);
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .loop-clear-btn {
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .loop-clear-btn:hover {
+    background-color: var(--surface-high);
+    color: var(--ink-primary);
+  }
+
+  .loop-repeat-btn {
+    inline-size: 2.38rem;
+    block-size: 2.38rem;
+    border-radius: 0.78rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    color: var(--ink-secondary);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .loop-repeat-btn[aria-pressed="true"] {
     background-color: var(--loop-container);
     color: var(--on-loop-container);
     border-color: var(--loop-accent);
   }
 
-  .chip-btn[aria-pressed="true"]:not(.is-loop) {
-    background-color: var(--primary-container);
-    color: var(--on-primary-container);
-    border-color: var(--primary);
+  .quick-extract-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 2.2rem;
+    padding: 0.3rem 0.68rem;
+    border-radius: 0.78rem;
+    border: 1px solid color-mix(in oklab, var(--loop-accent) 55%, var(--border-subtle));
+    background-color: color-mix(in oklab, var(--loop-container) 46%, var(--surface-low));
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.12s ease;
   }
 
+  .quick-extract-bar:hover {
+    filter: brightness(1.04);
+  }
+
+  .quick-extract-bar:active {
+    transform: scale(0.99);
+  }
+
+  .quick-extract-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-inline-size: 0;
+  }
+
+  .quick-extract-left > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .quick-extract-dur {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in oklab, var(--loop-accent) 22%, transparent);
+    color: var(--ink-primary);
+    flex-shrink: 0;
+  }
+
+  /* Studio Key/BPM & 4-Beat Count-In Row */
+  .key-bpm-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .key-bpm-pill {
+    flex: 1 1 auto;
+    min-block-size: 2rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in oklab, var(--primary-container) 55%, var(--surface-low));
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .countin-pill {
+    min-block-size: 2rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .countin-pill[aria-pressed="true"] {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+
+  /* Integrated Vernier Scale Faders (v2.5.0) */
   .fader-group {
     display: grid;
-    gap: 0.35rem;
+    gap: 0.36rem;
   }
 
   .fader-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    gap: 0.5rem;
+    min-inline-size: 0;
   }
 
-  .fader-range-hint {
-    font-family: var(--font-mono);
+  .fader-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fader-capsules {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  .fader-capsule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    block-size: 1.75rem;
+    padding-inline: 0.62rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    color: var(--ink-secondary);
+    font: inherit;
     font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .fader-capsule.is-toggle[aria-expanded="true"] {
+    background-color: color-mix(in oklab, var(--primary-container) 65%, var(--surface-low));
+    color: var(--on-primary-container);
+    border-color: color-mix(in oklab, var(--primary) 35%, var(--border-subtle));
+  }
+
+  .fader-capsule.is-readout {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-primary);
+  }
+
+  .fader-capsule.is-readout[data-modified="true"] {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+
+  .capsule-reset-ico {
+    opacity: 0.78;
+    display: none;
+  }
+
+  .fader-capsule.is-readout[data-modified="true"] .capsule-reset-ico {
+    display: inline-block;
+  }
+
+  .capsule-chevron {
+    font-size: 0.72rem;
+    line-height: 1;
+  }
+
+  .vernier-fader {
+    display: grid;
+    grid-template-columns: 2.55rem minmax(0, 1fr) 2.55rem;
+    align-items: stretch;
+    block-size: 2.85rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .vernier-step {
+    border: 0;
+    background-color: color-mix(in oklab, var(--surface-high) 65%, var(--surface-low));
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 1.12rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+  }
+
+  .vernier-step:first-child {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .vernier-step:last-child {
+    border-inline-start: 1px solid var(--border-subtle);
+  }
+
+  .vernier-step:hover {
+    background-color: var(--surface-high);
+  }
+
+  .vernier-step:active {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+
+  .vernier-track {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    margin-inline: 0;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  .vernier-track:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  .vernier-fill {
+    position: absolute;
+    inset-block: 1.15rem 0.25rem;
+    inset-inline-start: 50%;
+    inline-size: 0%;
+    border-radius: 0.2rem;
+    background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+    pointer-events: none;
+    transition: inset-inline-start 0.08s ease-out, inline-size 0.08s ease-out;
+  }
+
+  .vernier-anchors {
+    position: absolute;
+    inset-block-start: 0.18rem;
+    inset-inline: 0.7rem;
+    block-size: 1rem;
+    pointer-events: none;
+  }
+
+  .vernier-anchor {
+    position: absolute;
+    inset-inline-start: var(--pos, 50%);
+    transform: translateX(-50%);
+    border: 0;
+    background: transparent;
+    padding: 0 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    pointer-events: auto;
+    line-height: 1.2;
+  }
+
+  .vernier-anchor:hover,
+  .vernier-anchor.is-active {
+    color: var(--primary);
+    font-weight: 800;
+  }
+
+  .vernier-ticks {
+    position: absolute;
+    inset-block-end: 0.24rem;
+    inset-inline: 0.7rem;
+    block-size: 0.78rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .vernier-tick {
+    inline-size: 1.2px;
+    block-size: 0.36rem;
+    background-color: color-mix(in oklab, var(--border-strong) 55%, transparent);
+    border-radius: 1px;
+  }
+
+  .vernier-tick.is-major {
+    inline-size: 1.6px;
+    block-size: 0.58rem;
+    background-color: color-mix(in oklab, var(--border-strong) 85%, transparent);
+  }
+
+  .vernier-zero-hair {
+    position: absolute;
+    inset-block: 1.15rem 0.22rem;
+    inset-inline-start: 50%;
+    inline-size: 1.5px;
+    transform: translateX(-50%);
+    background-color: color-mix(in oklab, var(--primary) 55%, var(--border-strong));
+    pointer-events: none;
+  }
+
+  .vernier-needle {
+    position: absolute;
+    inset-block: 1.05rem 0.18rem;
+    inset-inline-start: 50%;
+    inline-size: 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--primary);
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 18%, transparent);
+    pointer-events: none;
+    transition: inset-inline-start 0.08s ease-out;
+  }
+
+  /* Studio Sliding Segmented AI Stems & Guide Vocal */
+  .studio-bar {
+    display: grid;
+    gap: 0.58rem;
+    min-inline-size: 0;
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .tracks-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tracks-title {
+    font-size: 0.78rem;
+    font-weight: 700;
     color: var(--ink-secondary);
   }
 
-  .console-slider {
-    inline-size: 100%;
-    min-block-size: 1.65rem;
-    margin: 0;
-    cursor: pointer;
-    accent-color: var(--primary);
+  .ai-ready-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    padding: 0.14rem 0.52rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    color: var(--ink-secondary);
+    font-size: 0.69rem;
+    font-weight: 600;
   }
 
-  .studio-bar {
+  .segmented-track {
+    position: relative;
     display: grid;
-    gap: 0.65rem;
-    min-inline-size: 0;
-    padding-block-start: 0.65rem;
-    border-block-start: 1px dashed var(--border-subtle);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0.2rem;
+    border-radius: 0.78rem;
+    background-color: var(--surface-low);
+    border: 1px solid var(--border-subtle);
+    isolation: isolate;
+  }
+
+  .segmented-track.is-compact {
+    flex: 1 1 0;
+  }
+
+  .segmented-thumb {
+    position: absolute;
+    inset-block: 0.2rem;
+    inset-inline-start: 0.2rem;
+    inline-size: calc((100% - 0.4rem) / var(--seg-count, 3));
+    transform: translateX(calc(var(--seg-index, 0) * 100%));
+    border-radius: 0.6rem;
+    background-color: var(--primary);
+    z-index: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[dir="rtl"] .segmented-thumb {
+    transform: translateX(calc(var(--seg-index, 0) * -100%));
+  }
+
+  .segmented-opt {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.77rem;
+    font-weight: 600;
+    min-block-size: 1.95rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.16s ease;
+  }
+
+  .segmented-opt[aria-pressed="true"] {
+    color: var(--on-primary);
+    font-weight: 700;
+  }
+
+  .guide-vocal-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .guide-label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .export-bar {
@@ -1132,7 +1529,7 @@
     justify-content: space-between;
     gap: 0.65rem;
     min-inline-size: 0;
-    padding: 0.45rem 0.45rem 0.45rem 0.75rem;
+    padding: 0.42rem 0.45rem 0.42rem 0.72rem;
     border-radius: var(--radius-md);
     background-color: var(--surface-low);
     border: 1px solid var(--border-subtle);
@@ -1146,7 +1543,7 @@
   }
 
   .export-file-label {
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1159,7 +1556,7 @@
     white-space: nowrap;
     min-inline-size: 0;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 500;
     color: var(--ink-primary);
   }
@@ -1175,14 +1572,14 @@
     align-items: center;
     justify-content: center;
     gap: 0.38rem;
-    min-block-size: 2.15rem;
-    padding: 0.35rem 0.9rem;
+    min-block-size: 2.1rem;
+    padding: 0.34rem 0.88rem;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
     background-color: var(--primary);
     color: var(--on-primary);
     font: inherit;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 0.25rem 0.75rem -0.25rem color-mix(in oklab, var(--primary) 45%, transparent);
@@ -1200,6 +1597,80 @@
   .export-btn.is-exported {
     background-color: var(--clip-back);
     color: #fff;
+  }
+
+  /* Semicircular Stadium Floating Transport Pod (v2.5.0) */
+  .transport-dock-row {
+    display: flex;
+    justify-content: center;
+    padding-block-start: 0.1rem;
+  }
+
+  .transport-pod {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.15rem;
+    block-size: 4.1rem;
+    padding-inline: 1.15rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 0.65rem 1.8rem -0.6rem rgb(0 0 0 / 0.22);
+  }
+
+  .transport-side-btn {
+    inline-size: 2.65rem;
+    block-size: 2.65rem;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: transparent;
+    color: var(--ink-primary);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.14s ease, transform 0.12s ease;
+  }
+
+  .transport-side-btn:hover {
+    background-color: var(--surface-high);
+  }
+
+  .transport-side-btn:active {
+    transform: scale(0.92);
+  }
+
+  .transport-play-btn {
+    position: relative;
+    inline-size: 3.15rem;
+    block-size: 3.15rem;
+    border-radius: 50%;
+    border: 0;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 0.35rem 1rem -0.25rem color-mix(in oklab, var(--primary) 55%, transparent);
+    transition: border-radius 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s ease;
+  }
+
+  .transport-pod[data-playing="true"] .transport-play-btn {
+    border-radius: 1rem;
+  }
+
+  .transport-pod:not([data-countin="0"]) .transport-play-btn {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 26%, transparent);
+  }
+
+  .transport-play-btn:active {
+    transform: scale(0.94);
+  }
+
+  .countin-beat-badge {
+    font-family: var(--font-mono);
+    font-size: 1.08rem;
+    font-weight: 800;
   }
 
   .console-caption {
