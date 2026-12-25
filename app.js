@@ -50,6 +50,11 @@ function applyLanguage(lang, { persist = true } = {}) {
     if (val) el.innerHTML = val;
   });
 
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const val = t(el.dataset.i18nAria);
+    if (val) el.setAttribute("aria-label", val);
+  });
+
   langListeners.forEach((fn) => fn(activeLang));
 }
 
@@ -1194,7 +1199,175 @@ function initPracticeConsole() {
   renderState();
 }
 
+// 4. Auto-Expiring Holiday / Launch Sale Banner
+// Match startDate/endDate (UTC) to your Google Play Console sale schedule, or set enabled: false.
+// Append ?promo=preview to inspect outside the active window, or ?promo=expired to test auto-hide.
+const PROMO_CAMPAIGN = {
+  id: "v25-holiday-70off",
+  enabled: true,
+  timeZone: "UTC",
+  startDate: "2026-12-26",
+  startTime: "00:00:00",
+  endDate: "2027-01-02",
+  endTime: "23:59:59",
+};
+
+async function ensureTemporal() {
+  if (typeof globalThis.Temporal !== "undefined") {
+    return globalThis.Temporal;
+  }
+  try {
+    const mod = await import("https://esm.sh/temporal-polyfill");
+    globalThis.Temporal = mod.Temporal;
+    return globalThis.Temporal;
+  } catch {
+    return null;
+  }
+}
+
+function formatDurationLocalized(duration, locale) {
+  if (typeof duration?.toLocaleString === "function") {
+    try {
+      const text = duration.toLocaleString(locale, { style: "short" });
+      if (text && !/^P/.test(text)) return text;
+    } catch {}
+  }
+  if (typeof Intl !== "undefined" && typeof Intl.DurationFormat === "function") {
+    try {
+      const fmt = new Intl.DurationFormat(locale, { style: "short" });
+      return fmt.format({
+        days: duration.days || 0,
+        hours: duration.hours || 0,
+        minutes: duration.minutes || 0,
+      });
+    } catch {}
+  }
+  const parts = [];
+  if (duration.days) parts.push(`${duration.days}d`);
+  if (duration.hours) parts.push(`${duration.hours}h`);
+  if (!parts.length && duration.minutes) parts.push(`${duration.minutes}m`);
+  return parts.join(" ");
+}
+
+function initPromoBanner() {
+  const banner = document.getElementById("promo-banner");
+  if (!banner || !PROMO_CAMPAIGN.enabled) return;
+
+  const countdownEl = document.getElementById("promo-countdown");
+  const dismissBtn = document.getElementById("promo-dismiss");
+  const dismissKey = `quaver_promo_dismissed_${PROMO_CAMPAIGN.id}`;
+
+  const promoParam = new URLSearchParams(window.location.search).get("promo");
+  const isPreview = promoParam === "preview";
+  if (promoParam === "expired") {
+    banner.hidden = true;
+    return;
+  }
+  if (!isPreview) {
+    try {
+      if (sessionStorage.getItem(dismissKey) === "1") return;
+    } catch {}
+  }
+
+  let tickTimer = null;
+  let dismissed = false;
+
+  const hideBanner = () => {
+    banner.hidden = true;
+    if (tickTimer) {
+      window.clearInterval(tickTimer);
+      tickTimer = null;
+    }
+  };
+
+  dismissBtn?.addEventListener("click", () => {
+    dismissed = true;
+    hideBanner();
+    if (!isPreview) {
+      try { sessionStorage.setItem(dismissKey, "1"); } catch {}
+    }
+  });
+
+  ensureTemporal().then((TemporalApi) => {
+    if (dismissed) return;
+
+    const tz = PROMO_CAMPAIGN.timeZone;
+    const startZdt = TemporalApi
+      ? TemporalApi.PlainDate.from(PROMO_CAMPAIGN.startDate)
+          .toPlainDateTime(PROMO_CAMPAIGN.startTime)
+          .toZonedDateTime(tz)
+      : null;
+    const endZdt = TemporalApi
+      ? TemporalApi.PlainDate.from(PROMO_CAMPAIGN.endDate)
+          .toPlainDateTime(PROMO_CAMPAIGN.endTime)
+          .toZonedDateTime(tz)
+      : null;
+
+    const fallbackStartMs = Date.parse(`${PROMO_CAMPAIGN.startDate}T${PROMO_CAMPAIGN.startTime}Z`);
+    const fallbackEndMs = Date.parse(`${PROMO_CAMPAIGN.endDate}T${PROMO_CAMPAIGN.endTime}Z`);
+
+    const syncBanner = () => {
+      if (dismissed) return;
+
+      let active = false;
+      let durationObj = null;
+
+      if (TemporalApi && startZdt && endZdt) {
+        const now = TemporalApi.Now.zonedDateTimeISO(tz);
+        const sinceStart = now.since(startZdt);
+        const untilEnd = now.until(endZdt, { largestUnit: "day", smallestUnit: "hour" });
+
+        active = isPreview || (sinceStart.sign >= 0 && untilEnd.sign > 0);
+        if (active) {
+          if (untilEnd.sign > 0) {
+            durationObj = (untilEnd.days === 0 && untilEnd.hours === 0)
+              ? now.until(endZdt, { largestUnit: "hour", smallestUnit: "minute" })
+              : untilEnd;
+          } else if (isPreview) {
+            durationObj = startZdt.until(endZdt, { largestUnit: "day", smallestUnit: "hour" });
+          }
+        }
+      } else {
+        const nowMs = Date.now();
+        active = isPreview || (nowMs >= fallbackStartMs && nowMs < fallbackEndMs);
+        if (active) {
+          const remMs = nowMs < fallbackEndMs ? (fallbackEndMs - nowMs) : (fallbackEndMs - fallbackStartMs);
+          const totalMin = Math.max(1, Math.floor(remMs / 60000));
+          const days = Math.floor(totalMin / 1440);
+          const hours = Math.floor((totalMin % 1440) / 60);
+          const minutes = days === 0 && hours === 0 ? (totalMin % 60) : 0;
+          durationObj = { days, hours, minutes };
+        }
+      }
+
+      if (!active) {
+        hideBanner();
+        return;
+      }
+
+      if (countdownEl && durationObj) {
+        const formatted = formatDurationLocalized(durationObj, activeLang);
+        if (formatted) {
+          countdownEl.textContent = t("promo.endsIn").replace("{time}", formatted);
+          countdownEl.hidden = false;
+        } else {
+          countdownEl.hidden = true;
+        }
+      }
+      banner.hidden = false;
+    };
+
+    langListeners.push(syncBanner);
+    syncBanner();
+    if (!banner.hidden && !isPreview) {
+      tickTimer = window.setInterval(syncBanner, 60_000);
+    }
+  });
+}
+
 initLanguageSwitcher();
+initPromoBanner();
 initThemeToggle();
 initSiteNav();
 initPracticeConsole();
+
