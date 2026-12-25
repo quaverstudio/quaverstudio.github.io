@@ -2530,4 +2530,34 @@
     font-weight: 700;
     text-decoration: none;
   }
+
+  .legal-lang-note {
+    margin: 0 0 1rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-low);
+    color: var(--ink-secondary);
+    font-size: 0.85rem;
+  }
+
+  html[lang="en"] .legal-lang-note,
+  html[lang="en-GB"] .legal-lang-note {
+    display: none;
+  }
+
+  .download-platforms-note {
+    margin: 0.85rem 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  picture {
+    display: contents;
+  }
+
+  picture > img {
+    block-size: auto;
+  }
 }

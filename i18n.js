@@ -139,7 +139,9 @@ const EN = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Built for musicians, singers, and educators.",
   "footer.privacy": "Privacy Policy",
   "footer.terms": "Terms of Service",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "legal.englishNotice": "Note: This legal document is provided in English. The English version governs.",
+  "download.platformsNote": "Available now on Google Play · iOS & macOS Desktop editions coming soon",
 };
 const EN_GB = {
   "meta.title": "Quaver & Quaver Studio — Your Pocket Music Practice Room",
@@ -264,7 +266,9 @@ const EN_GB = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Built for musicians, singers, and educators.",
   "footer.privacy": "Privacy Policy",
   "footer.terms": "Terms of Service",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "legal.englishNotice": "Note: This legal document is provided in English. The English version governs.",
+  "download.platformsNote": "Available now on Google Play · iOS & macOS Desktop editions coming soon",
 };
 const ZH_CN = {
   "meta.title": "Quaver & Quaver Studio — 你的口袋音乐练琴房",
@@ -389,7 +393,9 @@ const ZH_CN = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · 为音乐人、歌者与音乐教育者打造。",
   "footer.privacy": "隐私政策",
   "footer.terms": "服务条款",
-  "footer.contact": "联系我们"
+  "footer.contact": "联系我们",
+  "legal.englishNotice": "提示：本法律文本正文为英文，一切条款以英文原文为准。",
+  "download.platformsNote": "现已上架 Google Play · iOS 与 macOS 桌面版即将推出",
 };
 const ZH_TW = {
   "meta.title": "Quaver & Quaver Studio — 你的口袋音樂練琴房",
@@ -514,7 +520,9 @@ const ZH_TW = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · 為音樂人、歌者與音樂教育者打造。",
   "footer.privacy": "隱私權政策",
   "footer.terms": "服務條款",
-  "footer.contact": "聯絡我們"
+  "footer.contact": "聯絡我們",
+  "legal.englishNotice": "提示：本法律條款正文為英文，一切內容以英文原文為準。",
+  "download.platformsNote": "現已上架 Google Play · iOS 與 macOS 桌面版即將推出",
 };
 const ZH_HK = {
   "meta.title": "Quaver & Quaver Studio — 你的口袋音樂練琴房",
@@ -639,7 +647,9 @@ const ZH_HK = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · 為音樂人、歌者與音樂教育者打造。",
   "footer.privacy": "私隱政策",
   "footer.terms": "服務條款",
-  "footer.contact": "聯絡我們"
+  "footer.contact": "聯絡我們",
+  "legal.englishNotice": "提示：本法律條款正文為英文，一切內容以英文原文為準。",
+  "download.platformsNote": "現已上架 Google Play · iOS 與 macOS 桌面版即將推出",
 };
 const JA = {
   "meta.title": "Quaver & Quaver Studio — ポケットに入る音楽練習室",
@@ -764,7 +774,9 @@ const JA = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · ミュージシャン、ボーカリスト、指導者のために。",
   "footer.privacy": "プライバシーポリシー",
   "footer.terms": "利用規約",
-  "footer.contact": "お問い合わせ"
+  "footer.contact": "お問い合わせ",
+  "legal.englishNotice": "注記：本規約・ポリシーの正文は英語です。英語版が正式な効力を持ちます。",
+  "download.platformsNote": "Google Play で配信中 · iOS / macOS デスクトップ版は近日公開",
 };
 const KO = {
   "meta.title": "Quaver & Quaver Studio — 주머니 속 음악 연습실",
@@ -889,7 +901,9 @@ const KO = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · 뮤지션, 보컬리스트, 교육자를 위해 만들었습니다.",
   "footer.privacy": "개인정보처리방침",
   "footer.terms": "이용약관",
-  "footer.contact": "문의하기"
+  "footer.contact": "문의하기",
+  "legal.englishNotice": "안내: 본 법적 문서는 영문으로 제공되며 영문본이 우선 적용됩니다.",
+  "download.platformsNote": "Google Play 출시 중 · iOS 및 macOS 데스크톱 버전 곧 출시",
 };
 const ES = {
   "meta.title": "Quaver & Quaver Studio — Tu sala de ensayo musical de bolsillo",
@@ -1014,7 +1028,9 @@ const ES = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Creado para músicos, cantantes y docentes.",
   "footer.privacy": "Política de privacidad",
   "footer.terms": "Términos de servicio",
-  "footer.contact": "Contacto"
+  "footer.contact": "Contacto",
+  "legal.englishNotice": "Nota: Este documento legal se ofrece en inglés. Prevalece la versión en inglés.",
+  "download.platformsNote": "Disponible en Google Play · Versiones iOS y macOS próximamente",
 };
 const FR = {
   "meta.title": "Quaver & Quaver Studio — Votre salle de répétition de poche",
@@ -1139,7 +1155,9 @@ const FR = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Conçu pour les musiciens, chanteurs et enseignants.",
   "footer.privacy": "Politique de confidentialité",
   "footer.terms": "Conditions d'utilisation",
-  "footer.contact": "Contact"
+  "footer.contact": "Contact",
+  "legal.englishNotice": "Remarque : Ce document juridique est fourni en anglais. La version anglaise prévaut.",
+  "download.platformsNote": "Disponible sur Google Play · Éditions iOS et macOS bientôt",
 };
 const DE = {
   "meta.title": "Quaver & Quaver Studio — Dein Musik-Übungsraum für die Hosentasche",
@@ -1264,7 +1282,9 @@ const DE = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Entwickelt für Musiker, Sänger und Lehrende.",
   "footer.privacy": "Datenschutz",
   "footer.terms": "Nutzungsbedingungen",
-  "footer.contact": "Kontakt"
+  "footer.contact": "Kontakt",
+  "legal.englishNotice": "Hinweis: Dieses Rechtsdokument wird auf Englisch bereitgestellt. Es gilt die englische Fassung.",
+  "download.platformsNote": "Jetzt bei Google Play · iOS- & macOS-Versionen folgen bald",
 };
 const PT = {
   "meta.title": "Quaver & Quaver Studio — Sua sala de ensaio musical de bolso",
@@ -1389,7 +1409,9 @@ const PT = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Feito para músicos, cantores e professores.",
   "footer.privacy": "Política de Privacidade",
   "footer.terms": "Termos de Serviço",
-  "footer.contact": "Contato"
+  "footer.contact": "Contato",
+  "legal.englishNotice": "Nota: Este documento legal é fornecido em inglês. A versão em inglês prevalece.",
+  "download.platformsNote": "Disponível no Google Play · Versões iOS e macOS em breve",
 };
 const RU = {
   "meta.title": "Quaver & Quaver Studio — Карманная репетиционная комната",
@@ -1514,7 +1536,9 @@ const RU = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Создано для музыкантов, вокалистов и преподавателей.",
   "footer.privacy": "Политика конфиденциальности",
   "footer.terms": "Условия использования",
-  "footer.contact": "Связаться"
+  "footer.contact": "Связаться",
+  "legal.englishNotice": "Примечание: данный юридический документ представлен на английском языке. Приоритет имеет английская версия.",
+  "download.platformsNote": "Уже в Google Play · Версии для iOS и macOS скоро",
 };
 const AR = {
   "meta.title": "Quaver & Quaver Studio — غرفة التدريب الموسيقي في جيبك",
@@ -1639,7 +1663,9 @@ const AR = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · صُمّم للموسيقيين والمغنين ومعلمي الموسيقى.",
   "footer.privacy": "سياسة الخصوصية",
   "footer.terms": "شروط الخدمة",
-  "footer.contact": "تواصل معنا"
+  "footer.contact": "تواصل معنا",
+  "legal.englishNotice": "ملاحظة: تتوفر هذه الوثيقة القانونية باللغة الإنجليزية، والنسخة الإنجليزية هي المعتمدة.",
+  "download.platformsNote": "متوفر الآن على Google Play · نسخ iOS وmacOS قريبًا",
 };
 
 
@@ -1766,7 +1792,9 @@ const IT = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Creato per musicisti, cantanti e insegnanti.",
   "footer.privacy": "Informativa sulla privacy",
   "footer.terms": "Termini di servizio",
-  "footer.contact": "Contatti"
+  "footer.contact": "Contatti",
+  "legal.englishNotice": "Nota: Questo documento legale è fornito in inglese. Fa fede la versione inglese.",
+  "download.platformsNote": "Disponibile su Google Play · Versioni iOS e macOS in arrivo",
 };
 
 const ID = {
@@ -1892,7 +1920,9 @@ const ID = {
   "footer.tagline": "<strong>Quaver &amp; Quaver Studio</strong> · Dibuat untuk musisi, penyanyi, dan pengajar.",
   "footer.privacy": "Kebijakan Privasi",
   "footer.terms": "Ketentuan Layanan",
-  "footer.contact": "Kontak"
+  "footer.contact": "Kontak",
+  "legal.englishNotice": "Catatan: Dokumen hukum ini tersedia dalam bahasa Inggris. Versi bahasa Inggris yang berlaku.",
+  "download.platformsNote": "Tersedia di Google Play · Edisi iOS & macOS segera hadir",
 };
 
 export const TRANSLATIONS = {
