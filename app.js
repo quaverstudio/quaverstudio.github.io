@@ -1203,7 +1203,7 @@ function initPracticeConsole() {
 // Match startDate/endDate (UTC) to your Google Play Console sale schedule, or set enabled: false.
 // Append ?promo=preview to inspect outside the active window, or ?promo=expired to test auto-hide.
 const PROMO_CAMPAIGN = {
-  id: "v25-holiday-70off",
+  id: "holiday-2026-70off",
   enabled: true,
   timeZone: "UTC",
   startDate: "2026-12-26",

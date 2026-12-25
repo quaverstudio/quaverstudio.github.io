@@ -2561,7 +2561,7 @@ const PROMO_BANNER_I18N = {
   "en": {
     "promo.aria": "Limited-time offer",
     "promo.badge": "70% OFF",
-    "promo.title": "Quaver Studio v2.5 Holiday Sale",
+    "promo.title": "Quaver Studio Holiday Sale",
     "promo.note": "One-time purchase · No subscription",
     "promo.endsIn": "Ends in {time}",
     "promo.cta": "Get 70% Off",
@@ -2570,7 +2570,7 @@ const PROMO_BANNER_I18N = {
   "en-GB": {
     "promo.aria": "Limited-time offer",
     "promo.badge": "70% OFF",
-    "promo.title": "Quaver Studio v2.5 Holiday Sale",
+    "promo.title": "Quaver Studio Holiday Sale",
     "promo.note": "One-time purchase · No subscription",
     "promo.endsIn": "Ends in {time}",
     "promo.cta": "Get 70% Off",
@@ -2579,7 +2579,7 @@ const PROMO_BANNER_I18N = {
   "zh-CN": {
     "promo.aria": "限时特惠公告",
     "promo.badge": "限时 3 折",
-    "promo.title": "Quaver Studio v2.5 跨年特惠",
+    "promo.title": "Quaver Studio 跨年特惠",
     "promo.note": "一次买断 · 无订阅",
     "promo.endsIn": "距结束 {time}",
     "promo.cta": "70% OFF 入手",
@@ -2588,7 +2588,7 @@ const PROMO_BANNER_I18N = {
   "zh-TW": {
     "promo.aria": "限時特惠公告",
     "promo.badge": "限時 3 折",
-    "promo.title": "Quaver Studio v2.5 跨年特惠",
+    "promo.title": "Quaver Studio 跨年特惠",
     "promo.note": "一次買斷 · 無訂閱",
     "promo.endsIn": "距結束 {time}",
     "promo.cta": "70% OFF 入手",
@@ -2597,7 +2597,7 @@ const PROMO_BANNER_I18N = {
   "zh-HK": {
     "promo.aria": "限時特惠公告",
     "promo.badge": "限時 3 折",
-    "promo.title": "Quaver Studio v2.5 跨年特惠",
+    "promo.title": "Quaver Studio 跨年特惠",
     "promo.note": "一次買斷 · 無訂閱",
     "promo.endsIn": "距結束 {time}",
     "promo.cta": "70% OFF 入手",
@@ -2606,7 +2606,7 @@ const PROMO_BANNER_I18N = {
   "ja": {
     "promo.aria": "期間限定セール",
     "promo.badge": "70% OFF",
-    "promo.title": "Quaver Studio v2.5 年末年始セール",
+    "promo.title": "Quaver Studio 年末年始セール",
     "promo.note": "買い切り・サブスクなし",
     "promo.endsIn": "残り {time}",
     "promo.cta": "70% OFF で入手",
@@ -2615,7 +2615,7 @@ const PROMO_BANNER_I18N = {
   "ko": {
     "promo.aria": "기간 한정 할인",
     "promo.badge": "70% 할인",
-    "promo.title": "Quaver Studio v2.5 연말연시 특가",
+    "promo.title": "Quaver Studio 연말연시 특가",
     "promo.note": "일회성 구매 · 구독 없음",
     "promo.endsIn": "{time} 남음",
     "promo.cta": "70% 할인 받기",
@@ -2624,7 +2624,7 @@ const PROMO_BANNER_I18N = {
   "es": {
     "promo.aria": "Oferta por tiempo limitado",
     "promo.badge": "70% DTO.",
-    "promo.title": "Oferta festiva Quaver Studio v2.5",
+    "promo.title": "Oferta festiva Quaver Studio",
     "promo.note": "Pago único · Sin suscripción",
     "promo.endsIn": "Termina en {time}",
     "promo.cta": "Obtener 70% dto.",
@@ -2633,7 +2633,7 @@ const PROMO_BANNER_I18N = {
   "fr": {
     "promo.aria": "Offre à durée limitée",
     "promo.badge": "-70 %",
-    "promo.title": "Offre de fin d'année Quaver Studio v2.5",
+    "promo.title": "Offre de fin d'année Quaver Studio",
     "promo.note": "Achat unique · Sans abonnement",
     "promo.endsIn": "Se termine dans {time}",
     "promo.cta": "Profiter de -70 %",
@@ -2642,7 +2642,7 @@ const PROMO_BANNER_I18N = {
   "de": {
     "promo.aria": "Zeitlich begrenztes Angebot",
     "promo.badge": "70 % RABATT",
-    "promo.title": "Quaver Studio v2.5 Feiertags-Sale",
+    "promo.title": "Quaver Studio Feiertags-Sale",
     "promo.note": "Einmalkauf · Kein Abo",
     "promo.endsIn": "Endet in {time}",
     "promo.cta": "70 % sparen",
@@ -2651,7 +2651,7 @@ const PROMO_BANNER_I18N = {
   "it": {
     "promo.aria": "Offerta a tempo limitato",
     "promo.badge": "-70%",
-    "promo.title": "Offerta festiva Quaver Studio v2.5",
+    "promo.title": "Offerta festiva Quaver Studio",
     "promo.note": "Acquisto unico · Nessun abbonamento",
     "promo.endsIn": "Scade tra {time}",
     "promo.cta": "Ottieni il 70% di sconto",
@@ -2660,7 +2660,7 @@ const PROMO_BANNER_I18N = {
   "pt": {
     "promo.aria": "Oferta por tempo limitado",
     "promo.badge": "70% OFF",
-    "promo.title": "Oferta de fim de ano Quaver Studio v2.5",
+    "promo.title": "Oferta de fim de ano Quaver Studio",
     "promo.note": "Compra única · Sem assinatura",
     "promo.endsIn": "Termina em {time}",
     "promo.cta": "Aproveitar 70% OFF",
@@ -2669,7 +2669,7 @@ const PROMO_BANNER_I18N = {
   "ru": {
     "promo.aria": "Ограниченное предложение",
     "promo.badge": "СКИДКА 70%",
-    "promo.title": "Праздничная скидка на Quaver Studio v2.5",
+    "promo.title": "Праздничная скидка на Quaver Studio",
     "promo.note": "Разовая покупка · Без подписки",
     "promo.endsIn": "Осталось {time}",
     "promo.cta": "Забрать со скидкой 70%",
@@ -2678,7 +2678,7 @@ const PROMO_BANNER_I18N = {
   "ar": {
     "promo.aria": "عرض لفترة محدودة",
     "promo.badge": "خصم 70%",
-    "promo.title": "عرض Quaver Studio v2.5 الموسمي",
+    "promo.title": "عرض Quaver Studio الموسمي",
     "promo.note": "شراء لمرة واحدة · بدون اشتراك",
     "promo.endsIn": "ينتهي خلال {time}",
     "promo.cta": "احصل على خصم 70%",
@@ -2687,7 +2687,7 @@ const PROMO_BANNER_I18N = {
   "id": {
     "promo.aria": "Penawaran terbatas",
     "promo.badge": "DISKON 70%",
-    "promo.title": "Promo Liburan Quaver Studio v2.5",
+    "promo.title": "Promo Liburan Quaver Studio",
     "promo.note": "Sekali beli · Tanpa langganan",
     "promo.endsIn": "Berakhir dalam {time}",
     "promo.cta": "Ambil Diskon 70%",
