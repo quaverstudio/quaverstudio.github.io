@@ -489,9 +489,9 @@
               <div class="studio-bar">
                 <div class="tracks-header">
                   <span class="tracks-title" data-i18n="console.tracks">Tracks</span>
-                  <span class="ai-ready-pill">
-                    <svg class="icon-inline" width="12" height="12" aria-hidden="true"><use href="#ico-check"></use></svg>
-                    <span data-i18n="console.aiReady">AI Ready</span>
+                  <span id="sw-ai-pill" class="ai-ready-pill">
+                    <svg id="sw-ai-pill-ico" class="icon-inline" width="12" height="12" aria-hidden="true"><use href="#ico-check"></use></svg>
+                    <span id="sw-ai-pill-text" data-i18n="console.aiReady">AI Ready</span>
                   </span>
                 </div>
 
@@ -571,7 +571,10 @@
               </p>
             </div>
             <div class="studio-pillar-media">
-              <img class="studio-pillar-shot" src="./assets/studio-stems-dark.png" alt="Quaver Studio on-device AI vocal and backing separation with 20% guide vocal in Dark Mode" loading="lazy">
+              <picture>
+                <source srcset="./assets/studio-stems-dark.webp" type="image/webp">
+                <img class="studio-pillar-shot" src="./assets/studio-stems-dark.png" alt="Quaver Studio on-device AI vocal and backing separation with 20% guide vocal in Dark Mode" width="1080" height="1920" loading="lazy">
+              </picture>
             </div>
           </article>
 
@@ -585,7 +588,10 @@
               </p>
             </div>
             <div class="studio-pillar-media">
-              <img class="studio-pillar-shot" src="./assets/studio-player.png" alt="Quaver Studio integrated vernier faders with wide-track cents fine-tuning, Key/BPM and 4-beat count-in" loading="lazy">
+              <picture>
+                <source srcset="./assets/studio-player.webp" type="image/webp">
+                <img class="studio-pillar-shot" src="./assets/studio-player.png" alt="Quaver Studio integrated vernier faders with wide-track cents fine-tuning, Key/BPM and 4-beat count-in" width="1080" height="1920" loading="lazy">
+              </picture>
             </div>
           </article>
 
@@ -599,7 +605,10 @@
               </p>
             </div>
             <div class="studio-pillar-media">
-              <img class="studio-pillar-shot" src="./assets/studio-clips.png" alt="Quaver Studio unified Clip Mode workspace with Cut, Backing and Vocal section overrides" loading="lazy">
+              <picture>
+                <source srcset="./assets/studio-clips.webp" type="image/webp">
+                <img class="studio-pillar-shot" src="./assets/studio-clips.png" alt="Quaver Studio unified Clip Mode workspace with Cut, Backing and Vocal section overrides" width="1080" height="1920" loading="lazy">
+              </picture>
             </div>
           </article>
 
@@ -613,7 +622,10 @@
               </p>
             </div>
             <div class="studio-pillar-media">
-              <img class="studio-pillar-shot" src="./assets/studio-home.png" alt="Quaver Studio home library with Practice Sets and per-track saved session memory badges" loading="lazy">
+              <picture>
+                <source srcset="./assets/studio-home.webp" type="image/webp">
+                <img class="studio-pillar-shot" src="./assets/studio-home.png" alt="Quaver Studio home library with Practice Sets and per-track saved session memory badges" width="1080" height="1920" loading="lazy">
+              </picture>
             </div>
           </article>
 
@@ -627,7 +639,10 @@
               </p>
             </div>
             <div class="studio-pillar-media">
-              <img class="studio-pillar-shot" src="./assets/studio-export.png" alt="Quaver Studio offline export confirmation sheet with exact output folder and filename" loading="lazy">
+              <picture>
+                <source srcset="./assets/studio-export.webp" type="image/webp">
+                <img class="studio-pillar-shot" src="./assets/studio-export.png" alt="Quaver Studio offline export confirmation sheet with exact output folder and filename" width="1080" height="1920" loading="lazy">
+              </picture>
             </div>
           </article>
         </div>
@@ -662,7 +677,10 @@
             rel="noopener noreferrer"
             aria-label="Watch Quaver Studio v2.5.0 walkthrough on YouTube"
           >
-            <img class="video-poster-img" src="./assets/studio-video-thumb.png" alt="Quaver Studio v2.5.0 YouTube walkthrough thumbnail" loading="lazy">
+            <picture>
+              <source srcset="./assets/studio-video-thumb.webp" type="image/webp">
+              <img class="video-poster-img" src="./assets/studio-video-thumb.png" alt="Quaver Studio v2.5.0 YouTube walkthrough thumbnail" width="1280" height="720" loading="lazy">
+            </picture>
             <span class="video-play-overlay" aria-hidden="true">
               <span class="video-play-circle">
                 <svg class="icon-inline" width="28" height="28"><use href="#ico-play"></use></svg>

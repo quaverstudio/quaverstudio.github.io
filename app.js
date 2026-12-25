@@ -1212,19 +1212,6 @@ const PROMO_CAMPAIGN = {
   endTime: "23:59:59",
 };
 
-async function ensureTemporal() {
-  if (typeof globalThis.Temporal !== "undefined") {
-    return globalThis.Temporal;
-  }
-  try {
-    const mod = await import("https://esm.sh/temporal-polyfill");
-    globalThis.Temporal = mod.Temporal;
-    return globalThis.Temporal;
-  } catch {
-    return null;
-  }
-}
-
 function formatDurationLocalized(duration, locale) {
   if (typeof duration?.toLocaleString === "function") {
     try {
@@ -1288,86 +1275,129 @@ function initPromoBanner() {
     }
   });
 
-  ensureTemporal().then((TemporalApi) => {
+  // Zero-CDN synchronous evaluation: uses native Temporal when available, otherwise built-in UTC + Intl.DurationFormat
+  const TemporalApi = typeof globalThis.Temporal !== "undefined" ? globalThis.Temporal : null;
+  const tz = PROMO_CAMPAIGN.timeZone;
+  const startZdt = TemporalApi
+    ? TemporalApi.PlainDate.from(PROMO_CAMPAIGN.startDate)
+        .toPlainDateTime(PROMO_CAMPAIGN.startTime)
+        .toZonedDateTime(tz)
+    : null;
+  const endZdt = TemporalApi
+    ? TemporalApi.PlainDate.from(PROMO_CAMPAIGN.endDate)
+        .toPlainDateTime(PROMO_CAMPAIGN.endTime)
+        .toZonedDateTime(tz)
+    : null;
+
+  const fallbackStartMs = Date.parse(`${PROMO_CAMPAIGN.startDate}T${PROMO_CAMPAIGN.startTime}Z`);
+  const fallbackEndMs = Date.parse(`${PROMO_CAMPAIGN.endDate}T${PROMO_CAMPAIGN.endTime}Z`);
+
+  const syncBanner = () => {
     if (dismissed) return;
 
-    const tz = PROMO_CAMPAIGN.timeZone;
-    const startZdt = TemporalApi
-      ? TemporalApi.PlainDate.from(PROMO_CAMPAIGN.startDate)
-          .toPlainDateTime(PROMO_CAMPAIGN.startTime)
-          .toZonedDateTime(tz)
-      : null;
-    const endZdt = TemporalApi
-      ? TemporalApi.PlainDate.from(PROMO_CAMPAIGN.endDate)
-          .toPlainDateTime(PROMO_CAMPAIGN.endTime)
-          .toZonedDateTime(tz)
-      : null;
+    let active = false;
+    let durationObj = null;
 
-    const fallbackStartMs = Date.parse(`${PROMO_CAMPAIGN.startDate}T${PROMO_CAMPAIGN.startTime}Z`);
-    const fallbackEndMs = Date.parse(`${PROMO_CAMPAIGN.endDate}T${PROMO_CAMPAIGN.endTime}Z`);
+    if (TemporalApi && startZdt && endZdt) {
+      const now = TemporalApi.Now.zonedDateTimeISO(tz);
+      const sinceStart = now.since(startZdt);
+      const untilEnd = now.until(endZdt, { largestUnit: "day", smallestUnit: "hour" });
 
-    const syncBanner = () => {
-      if (dismissed) return;
-
-      let active = false;
-      let durationObj = null;
-
-      if (TemporalApi && startZdt && endZdt) {
-        const now = TemporalApi.Now.zonedDateTimeISO(tz);
-        const sinceStart = now.since(startZdt);
-        const untilEnd = now.until(endZdt, { largestUnit: "day", smallestUnit: "hour" });
-
-        active = isPreview || (sinceStart.sign >= 0 && untilEnd.sign > 0);
-        if (active) {
-          if (untilEnd.sign > 0) {
-            durationObj = (untilEnd.days === 0 && untilEnd.hours === 0)
-              ? now.until(endZdt, { largestUnit: "hour", smallestUnit: "minute" })
-              : untilEnd;
-          } else if (isPreview) {
-            durationObj = startZdt.until(endZdt, { largestUnit: "day", smallestUnit: "hour" });
-          }
-        }
-      } else {
-        const nowMs = Date.now();
-        active = isPreview || (nowMs >= fallbackStartMs && nowMs < fallbackEndMs);
-        if (active) {
-          const remMs = nowMs < fallbackEndMs ? (fallbackEndMs - nowMs) : (fallbackEndMs - fallbackStartMs);
-          const totalMin = Math.max(1, Math.floor(remMs / 60000));
-          const days = Math.floor(totalMin / 1440);
-          const hours = Math.floor((totalMin % 1440) / 60);
-          const minutes = days === 0 && hours === 0 ? (totalMin % 60) : 0;
-          durationObj = { days, hours, minutes };
+      active = isPreview || (sinceStart.sign >= 0 && untilEnd.sign > 0);
+      if (active) {
+        if (untilEnd.sign > 0) {
+          durationObj = (untilEnd.days === 0 && untilEnd.hours === 0)
+            ? now.until(endZdt, { largestUnit: "hour", smallestUnit: "minute" })
+            : untilEnd;
+        } else if (isPreview) {
+          durationObj = startZdt.until(endZdt, { largestUnit: "day", smallestUnit: "hour" });
         }
       }
-
-      if (!active) {
-        hideBanner();
-        return;
+    } else {
+      const nowMs = Date.now();
+      active = isPreview || (nowMs >= fallbackStartMs && nowMs < fallbackEndMs);
+      if (active) {
+        const remMs = nowMs < fallbackEndMs ? (fallbackEndMs - nowMs) : (fallbackEndMs - fallbackStartMs);
+        const totalMin = Math.max(1, Math.floor(remMs / 60000));
+        const days = Math.floor(totalMin / 1440);
+        const hours = Math.floor((totalMin % 1440) / 60);
+        const minutes = days === 0 && hours === 0 ? (totalMin % 60) : 0;
+        durationObj = { days, hours, minutes };
       }
-
-      if (countdownEl && durationObj) {
-        const formatted = formatDurationLocalized(durationObj, activeLang);
-        if (formatted) {
-          countdownEl.textContent = t("promo.endsIn").replace("{time}", formatted);
-          countdownEl.hidden = false;
-        } else {
-          countdownEl.hidden = true;
-        }
-      }
-      banner.hidden = false;
-    };
-
-    langListeners.push(syncBanner);
-    syncBanner();
-    if (!banner.hidden && !isPreview) {
-      tickTimer = window.setInterval(syncBanner, 60_000);
     }
+
+    if (!active) {
+      hideBanner();
+      return;
+    }
+
+    if (countdownEl && durationObj) {
+      const formatted = formatDurationLocalized(durationObj, activeLang);
+      if (formatted) {
+        countdownEl.textContent = t("promo.endsIn").replace("{time}", formatted);
+        countdownEl.hidden = false;
+      } else {
+        countdownEl.hidden = true;
+      }
+    }
+    banner.hidden = false;
+  };
+
+  langListeners.push(syncBanner);
+  syncBanner();
+  if (!banner.hidden && !isPreview) {
+    tickTimer = window.setInterval(syncBanner, 60_000);
+  }
+}
+
+// 5. Inbound Campaign UTM Attribution Passthrough -> Google Play Store `referrer`
+function initUtmAttributionPassthrough() {
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const STORAGE_KEY = "quaver_inbound_utm";
+
+  let utm = null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const incoming = {};
+    for (const key of UTM_KEYS) {
+      const val = params.get(key)?.trim();
+      if (val && /^[a-zA-Z0-9_.\-]{1,64}$/.test(val)) {
+        incoming[key] = val;
+      }
+    }
+    if (incoming.utm_source || incoming.utm_campaign) {
+      utm = incoming;
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(incoming)); } catch {}
+    } else {
+      const cached = sessionStorage.getItem(STORAGE_KEY);
+      if (cached) utm = JSON.parse(cached);
+    }
+  } catch {
+    return;
+  }
+
+  if (!utm || (!utm.utm_source && !utm.utm_campaign)) return;
+
+  document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach((anchor) => {
+    try {
+      const url = new URL(anchor.href);
+      const existingRef = new URLSearchParams(url.searchParams.get("referrer") || "");
+      const placementSlot = existingRef.get("utm_medium") || "website_cta";
+      const nextRef = new URLSearchParams();
+      nextRef.set("utm_source", utm.utm_source || existingRef.get("utm_source") || "website");
+      nextRef.set("utm_medium", utm.utm_medium || placementSlot);
+      if (utm.utm_campaign) nextRef.set("utm_campaign", utm.utm_campaign);
+      nextRef.set("utm_content", utm.utm_content || placementSlot);
+      if (utm.utm_term) nextRef.set("utm_term", utm.utm_term);
+      url.searchParams.set("referrer", nextRef.toString());
+      anchor.href = url.toString();
+    } catch {}
   });
 }
 
 initLanguageSwitcher();
+initUtmAttributionPassthrough();
 initPromoBanner();
 initThemeToggle();
 initSiteNav();
 initPracticeConsole();
-

@@ -50,9 +50,11 @@
             <option value="es">Español</option>
             <option value="fr">Français</option>
             <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
             <option value="pt">Português</option>
             <option value="ru">Русский</option>
             <option value="ar">العربية</option>
+            <option value="id">Bahasa Indonesia</option>
           </select>
         </label>
 
@@ -94,25 +96,25 @@
         Local-First by Design
       </span>
       <h1 id="main-title" class="section-title" tabindex="-1">Privacy Policy</h1>
-      <p class="section-lead">Last updated: December 1, 2026</p>
+      <p class="section-lead">Last updated: December 25, 2026</p>
     </div>
 
     <div class="prose-card">
       <strong>Summary: Quaver and Quaver Studio do not collect, store, transmit, or sell any personal data.</strong>
       <p class="prose-summary-body">
-        Every audio file you open, every waveform peak, every pitch or tempo adjustment, every arranged clip, every AI vocal/backing stem, and every exported track stays strictly on your own device.
+        Every audio or video file you open, every waveform peak, every pitch or tempo adjustment, every arranged clip, every AI vocal/backing stem, and every exported track stays strictly on your own device.
       </p>
     </div>
 
     <section class="prose-section">
       <h2>1. Interpretation and Definitions</h2>
       <p>
-        This Privacy Policy describes our policies and procedures regarding your information when you use <strong>Quaver</strong> and <strong>Quaver Studio</strong> ("the Application" or "the Service") across Android and iOS platforms.
+        This Privacy Policy describes our policies and procedures regarding your information when you use <strong>Quaver</strong> and <strong>Quaver Studio</strong> ("the Application" or "the Service") across Android, iOS, and Desktop platforms.
       </p>
       <ul>
         <li><strong>Application</strong> refers to the software programs named <em>Quaver</em> and <em>Quaver Studio</em>.</li>
         <li><strong>Company</strong> (referred to as "We", "Us", or "Our") refers to the Quaver Studio project team.</li>
-        <li><strong>Device</strong> means any electronic device capable of running the Application, such as an Android phone or tablet, iPhone, or iPad.</li>
+        <li><strong>Device</strong> means any electronic device capable of running the Application, such as an Android phone or tablet, iPhone, iPad, or desktop computer.</li>
         <li><strong>Personal Data</strong> means any information that relates to an identified or identifiable individual.</li>
       </ul>
     </section>
@@ -126,15 +128,16 @@
 
       <h3>100% On-Device Audio Processing &amp; Local Storage</h3>
       <p>
-        All audio playback, pitch shifting (semitones and cents), independent tempo control, waveform peak extraction, live spectrum visualization, clip arrangement, AI vocal/backing stem separation, and M4A/WAV audio exports run locally on your Device:
+        All audio playback, pitch shifting (semitones and cents), independent tempo control, Key/BPM detection, waveform peak extraction, live spectrum visualization, clip arrangement, AI vocal/backing stem separation, and M4A/WAV audio exports run locally on your Device:
       </p>
       <ul>
-        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (Android Persistable URI permissions or local imported copies stored inside the app's sandboxed <code>Documents/quaver_imports/</code> folder on iOS), waveform peaks, A-B loop ranges, clip arrangements, and per-track tuning settings are stored exclusively on your Device.</li>
+        <li><strong>Recent Tracks &amp; Practice Memory:</strong> Recent file references (Android Persistable URI permissions, iOS security-scoped bookmarks / sandboxed copies inside <code>Documents/quaver_imports/</code>, or Desktop local file paths), waveform peaks, A-B loop ranges, Practice Sets, clip arrangements, and per-track tuning settings are stored exclusively on your Device.</li>
         <li><strong>On-Device AI Stem Separation (Quaver Studio):</strong>
           <ul>
-            <li>On <strong>Android</strong>, if you choose to enable AI track splitting, the Application downloads the open-source neural network model weights directly to your Device over HTTPS from public model mirrors (such as Hugging Face or GitHub Releases).</li>
-            <li>On <strong>iOS</strong>, Quaver Studio uses an on-device CoreML model bundled with the app (or downloaded locally when configured) running on Apple Neural Engine / GPU / CPU.</li>
-            <li>Your audio files are <strong>never</strong> uploaded to any server. Separated vocal and backing stems are cached locally on your Device (automatically pruned via an LRU cache of up to 10 recent tracks) for instant reopening and export.</li>
+            <li>On <strong>Android</strong>, the Application itself declares <strong>zero network permissions</strong> (<code>android.permission.INTERNET</code> is not requested). When you choose to enable AI track splitting, the open-source neural network model and optional hardware NPU module are delivered securely on demand by the system <strong>Google Play Store</strong> (Play Asset Delivery / Play Feature Delivery), and can be freed anytime in Settings.</li>
+            <li>On <strong>iOS</strong>, Quaver Studio uses an on-device CoreML model (delivered via Apple On-Demand Resources or bundled locally) running on Apple Neural Engine / GPU / CPU.</li>
+            <li>On <strong>Desktop</strong>, if you choose to enable AI track splitting and no local model is installed, the Application downloads the open-source ONNX model weights directly to your computer over HTTPS upon your explicit confirmation.</li>
+            <li>Your audio and video files are <strong>never</strong> uploaded to any server. Separated vocal and backing stems are cached locally on your Device (automatically pruned via an LRU cache of up to 6 recent tracks, or cleared manually in Settings) for instant reopening and export.</li>
           </ul>
         </li>
       </ul>
@@ -144,16 +147,16 @@
       <h2>3. Device Permissions</h2>
       <p>The Application requests only the minimum system permissions necessary for user-initiated features:</p>
       <ul>
-        <li><strong>Audio File Selection:</strong> Used solely so you can choose local audio files on your Device to play, practice, arrange, and export. The Application only accesses files you explicitly pick or open with Quaver, and writes exported files only to destinations you select or share.</li>
-        <li><strong>Foreground Playback, Background AI Processing &amp; Notifications:</strong> Used to maintain uninterrupted audio playback with lock-screen/notification controls, and (in Quaver Studio) to display progress or completion alerts for background on-device AI track separation.</li>
-        <li><strong>Network Access (Quaver Studio on Android, user-initiated only):</strong> Used solely to download the optional on-device AI vocal/backing separation model when you explicitly confirm the download. No audio, usage metrics, or device identifiers are transmitted by Us.</li>
+        <li><strong>Media File Selection:</strong> Used solely so you can choose local audio or video files (audio track only) on your Device via the system file/photo picker to play, practice, arrange, and export—without broad background storage scanning permissions. The Application only accesses files you explicitly pick or open with Quaver, and writes exported files only to destinations you select or share.</li>
+        <li><strong>Foreground Playback, Background AI Processing &amp; Notifications:</strong> Used to maintain uninterrupted audio playback with lock-screen/notification controls, and (in Quaver Studio) to display live progress or completion notifications for background on-device AI track separation.</li>
+        <li><strong>Zero Network Permissions on Mobile (Android):</strong> Neither Quaver nor Quaver Studio on Android requests internet access permissions. On Desktop builds only, user-initiated HTTPS access is used solely when you explicitly confirm downloading the optional offline AI separation model; no audio, usage metrics, or device identifiers are ever transmitted by Us.</li>
       </ul>
     </section>
 
     <section class="prose-section">
       <h2>4. Data Retention &amp; Your Control</h2>
       <p>
-        Because all session settings, imported files, cached AI stems, and exported audio reside strictly on your Device, you have complete control over them at all times. You can remove individual entries from Recent Tracks inside the Application, clear the app's cache/storage in your system settings, or uninstall the Application to permanently delete all locally stored data.
+        Because all session settings, Practice Sets, cached AI stems, downloaded AI models, and exported audio reside strictly on your Device, you have complete control over them at all times. You can remove individual entries from Recent Tracks, clear cached AI stems or delete on-demand AI models directly in Settings, clear the app's storage in system settings, or uninstall the Application to permanently delete all locally stored data.
       </p>
     </section>
 
@@ -167,7 +170,7 @@
     <section class="prose-section">
       <h2>6. Third-Party Services &amp; External Links</h2>
       <p>
-        App store distribution, billing, and optional model mirrors (such as Google Play, Apple App Store, Hugging Face, or GitHub) are operated by independent third parties. When you download the Application from an app store or initiate an optional model download, those providers may receive standard network request metadata (such as your IP address) governed by their respective privacy policies. We have no control over third-party data practices.
+        App store distribution, billing, and store-managed asset delivery (such as Google Play, Apple App Store, or GitHub/Hugging Face for Desktop model downloads) are operated by independent third parties. When you install the Application or request an on-demand store module, those platform providers process the request under their respective privacy policies. External links opened from Settings (such as our website or GitHub Discussions) open in your system browser. We have no control over third-party data practices.
       </p>
     </section>
 
@@ -180,7 +183,7 @@
 
     <section class="prose-section">
       <h2>8. Contact Us</h2>
-      <p>If you have any questions about this Privacy Policy, you can contact us by email:</p>
+      <p>If you have any questions about this Privacy Policy, you can contact us by email (voluntary emails you send via your email client are used solely to respond to your inquiry and are never shared or used for marketing):</p>
       <ul>
         <li><a href="mailto:quaverstudiox@gmail.com">quaverstudiox@gmail.com</a></li>
       </ul>

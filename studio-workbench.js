@@ -966,10 +966,24 @@ function initStudioLiveWorkbench() {
       clipStatusEl.textContent = `${state.semitones > 0 ? "+" : ""}${state.semitones} ST \u00B7 ${state.tempo.toFixed(2)}x`;
     }
 
+    const aiPillTextEl = document.getElementById("sw-ai-pill-text");
+    const aiPillIcoEl = document.getElementById("sw-ai-pill-ico");
+    const isLocalPreview = state.sourceKey === "local";
+    if (aiPillTextEl) {
+      aiPillTextEl.textContent = isLocalPreview ? t("console.webPreviewAi") : t("console.aiReady");
+    }
+    if (aiPillIcoEl) {
+      aiPillIcoEl.style.display = isLocalPreview ? "none" : "";
+    }
+
     const modes = ["Original", "Backing", "Vocals"];
     stemTrackEl?.style.setProperty("--seg-index", String(Math.max(0, modes.indexOf(state.listeningMode))));
     modeBtns.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.listenMode === state.listeningMode));
+      if (btn.dataset.listenMode === "Backing") {
+        const rawBacking = t("console.modeBacking");
+        btn.textContent = isLocalPreview ? rawBacking.replace(/\s*[·•]\s*(AI|IA|KI|ИИ|الذكاء).*$/i, "") : rawBacking;
+      }
     });
 
     if (guideRowEl) guideRowEl.hidden = state.listeningMode !== "Backing";
